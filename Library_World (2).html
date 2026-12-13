@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library World</title>
+<meta name="claude:search" content="Library entry and exit attendance app. The admin registers students, each gets a unique ID and QR code. Scanning the QR marks entry, scanning again marks exit. Students can be added as trial students for a few days and later made regular. Each student can have a photo, and names, photos and records are shown only after a password login. Admins get an attendance log of every entry and exit with a CSV download. Admins can send fee reminders on WhatsApp, record cash, UPI or card payments, download payment receipts and see a monthly collection report. Admin sees daily records, days attended and fee payments. Similar to a library or study-room check-in system.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>:root{--bg:#f6f2e9;--surface:#fffdf8;--ink:#1d2a2c;--muted:#68757a;--line:#e5ddcc;--brand:#0f5a5a;--brand-ink:#fff;--accent:#e08a2e;--bad:#b3261e;--good:#1f7a4d;--tint:#e8f0ec;--sh:0 2px 10px rgba(40,50,40,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1819;--surface:#152325;--ink:#e9f1ee;--muted:#95a9a7;--line:#263a3c;--brand:#5cc7b8;--brand-ink:#08181a;--accent:#f0a04b;--bad:#ff8d86;--good:#5fd6a0;--tint:#1a2f31;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1819;--surface:#152325;--ink:#e9f1ee;--muted:#95a9a7;--line:#263a3c;--brand:#5cc7b8;--brand-ink:#08181a;--accent:#f0a04b;--bad:#ff8d86;--good:#5fd6a0;--tint:#1a2f31;--sh:0 2px 12px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Fraunces,'Plus Jakarta Sans',sans-serif;margin:0;letter-spacing:-.01em}
+header{background:linear-gradient(135deg,#0a3a3d 0%,#0f5a5a 100%);color:#fff;padding:22px 16px 16px;border-radius:0 0 22px 22px;box-shadow:0 6px 20px rgba(10,58,61,.25)}
+.w{max-width:960px;margin:auto}
+header h1{font-size:30px;font-weight:800;display:flex;align-items:center}
+header h1::before{content:"";width:14px;height:14px;border-radius:50%;background:#f0a04b;margin-right:12px;flex:none;border-radius:4px;transform:rotate(45deg);box-shadow:0 0 0 4px rgba(240,160,75,.25)}
+header p{margin:2px 0 0 26px;opacity:.78;font-size:15px}
+nav{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
+nav button{background:rgba(255,255,255,.11);color:#fff;border:0;padding:9px 15px;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;border-radius:10px;opacity:1;white-space:nowrap;min-height:42px;transition:background .15s}
+nav button:hover{background:rgba(255,255,255,.2)}
+nav button[aria-selected=true]{background:#f0a04b;color:#2a1805}
+main{max-width:960px;margin:auto;padding:22px 16px 64px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:var(--sh);border-top:3px solid var(--brand)}
+.panel h2{font-size:21px;font-weight:600;margin-bottom:12px}
+input,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
+label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted);flex:1;min-width:140px}
+form.row,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.btn{font:700 15px 'Plus Jakarta Sans',sans-serif;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:11px 20px;cursor:pointer;min-height:46px;box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 30%,transparent);transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}.btn.alt:hover{border-color:var(--brand);background:var(--tint)}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:14px;border-radius:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+video{width:100%;max-height:360px;background:#000;border-radius:18px;display:none;object-fit:cover;box-shadow:var(--sh)}
+#res{border-radius:18px;padding:18px;margin-top:14px;border:2px solid var(--line);background:var(--tint);display:none}
+#res.in{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+#res.out{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+#res.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+#res b{font:800 22px Fraunces,sans-serif;display:block;margin-bottom:2px}
+#res button[data-pick]{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);box-shadow:none;border-radius:14px;padding:12px 16px}
+#res button[data-pick]:hover{border-color:var(--brand);background:var(--tint)}
+.stat{font:700 15px 'Plus Jakarta Sans';color:var(--muted)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--brand);font-weight:700;background:var(--tint);text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--tint) 55%,transparent)}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--muted)}
+.tag.ok{color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}.tag.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.ph{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;border:2px solid var(--surface);box-shadow:0 0 0 2px var(--line);background:var(--tint)}.ph.big{width:84px;height:84px}
+.sub{color:var(--muted);font-size:14px}.empty{padding:30px;text-align:center;color:var(--muted)}
+.card{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#qr{background:#fff;padding:12px;border-radius:16px;line-height:0;box-shadow:0 0 0 1.5px var(--line),var(--sh)}
+.ids{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.ids input{max-width:240px}
+@media(max-width:640px){header{border-radius:0 0 18px 18px}header h1{font-size:25px}.scroll{border:0;background:none;box-shadow:none;overflow:visible}table,tbody{display:block;min-width:0}table tr:first-child{display:none}tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:6px 4px;box-shadow:var(--sh)}td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:6px 12px;text-align:right}td::before{content:attr(data-l);color:var(--muted);font-size:14px;text-align:left}td:first-child{display:block;text-align:left}td:first-child::before{content:none}tbody tr:hover td{background:none}form.row .btn{width:100%}}
+.sheet{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.sheet table{display:table;width:max-content;min-width:100%}.sheet tbody{display:table-row-group}
+.sheet tr,.sheet table tr:first-child{display:table-row;border:0;margin:0;padding:0;background:none;box-shadow:none}
+.sheet th,.sheet td{display:table-cell;padding:6px 7px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+.sheet td::before{content:none}
+.sheet th:first-child,.sheet td:first-child{display:table-cell;position:sticky;left:0;background:var(--surface);text-align:left}
+.sheet .H{color:var(--muted)}.sheet .P{color:var(--good);font-weight:700}.sheet .A{color:var(--bad);font-weight:700}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.seat{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
+.seat b{font:700 18px Fraunces,sans-serif;display:block}
+.seat.free{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--surface))}
+.seat.booked{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--surface))}
+.seat.busy{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--surface))}
+.hl td{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+nav{flex-wrap:wrap}
+.peak{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}.peak span:first-child{width:92px;color:var(--muted)}.peak i{height:14px;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:4px}
+.navrow{display:flex;gap:6px;flex-wrap:wrap}.navrow.two{background:rgba(255,255,255,.08);padding:6px;border-radius:14px;margin-top:6px}
+.navrow.two button{border-radius:10px}.navrow.two button[aria-selected=true]{background:#f0a04b;color:#2a1805}
+nav{flex-direction:column;gap:0}header .w{position:relative}#lang{position:absolute;right:0;top:0;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:6px 14px;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;min-height:38px}#lang:hover{background:rgba(255,255,255,.22)}
+header h1,header p{padding-right:90px}#remind{max-width:960px;margin:16px auto 0;padding:0 16px}#remind .panel{margin:0;border:2px solid var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select{background:var(--bg)}}:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:var(--bg)}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Library World</h1><p>Library entry &amp; exit</p><button id="lang" type="button">हिन्दी</button><nav id="nav" role="tablist"></nav></div></header>
+<div id="remind"></div>
+<main id="main"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let db=null,isAdmin=false,adminOn=false,role=null,adminUid='',admins=[],delAdm=null,adm=null,me=null,lastMsg=null,tab='scan',students=[],logs=[],ready=false,cardId=null,delId=null,stream=null,scanning=false,hold=0,recDay='';
+const dayOf=t=>new Date(t).toLocaleDateString('en-CA');
+let holidays=[],repDay=dayOf(Date.now()),restoreData=null,notices=[],waiting=[],pendingWait=null,rules={close:'22:00',grace:15,open:'06:00',seats:0},rulesReady=false,logsReady=false,closingNow=false,writeDenied=false,hosted=false,shMo=dayOf(Date.now()).slice(0,7),absDays=3;
+const CAP=1000;
+recDay=dayOf(Date.now());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const tm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const m=Math.round(ms/6e4);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+const last=sid=>logs.find(l=>l.sid===sid);
+const inside=s=>{const l=last(s.id);return l&&l.type==='in'};
+const days=(sid,pre)=>new Set(logs.filter(l=>l.sid===sid&&l.type==='in'&&(!pre||l.day.startsWith(pre))).map(l=>l.day)).size;
+const paid=s=>(s.payments||[]).reduce((a,p)=>a+p.amt,0);
+const mins=h=>{const[a,b]=String(h).split(':');return +a*60+ +b};
+const slot=s=>s.from&&s.to?s.from+'–'+s.to:'Any time';
+const tleft=s=>(s.trialDays||3)-Math.round((new Date(dayOf(Date.now()))-new Date(dayOf(s.joined||Date.now())))/864e5);
+const tTag=s=>s&&s.trial?(tleft(s)>0?' <span class="tag">Trial · '+tleft(s)+' d left</span>':' <span class="tag bad">Trial ended</span>'):'';
+const pic=(s,c)=>s&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s.photo||'')?'<img class="ph '+(c||'')+'" src="'+s.photo+'" alt="Photo of '+esc(s.name)+'">':'';
+const shrink=file=>new Promise(r=>{if(!file||!file.size)return r('');const fr=new FileReader();fr.onerror=()=>r('');fr.onload=()=>{const i=new Image();i.onerror=()=>r('');i.onload=()=>{const k=Math.min(1,240/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};i.src=fr.result};fr.readAsDataURL(file)});
+const inSlot=(s,t)=>{if(!s.from||!s.to)return true;const d=new Date(t),m=d.getHours()*60+d.getMinutes();return m>=mins(s.from)-15&&m<=mins(s.to)};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const rnd=()=>Math.random().toString(36).slice(2,10);
+const mine=()=>role==='super'?students:students.filter(s=>s.by===adminUid);
+const billName=s=>{const u=s&&s.by;return u==='super'||!u?((adm&&(adm.name||adm.uid))||'Super admin'):adminName(u)};
+const adminName=u=>u==='super'?'Super admin':((admins.find(a=>a.uid===u)||{}).name||'Unassigned');
+const empty=m=>`<div class="empty">${m}</div>`;
+const curMo=()=>dayOf(Date.now()).slice(0,7);
+const pMo=p=>dayOf(p.t).slice(0,7);
+const paidM=(s,mo)=>(s.payments||[]).filter(p=>pMo(p)===mo).reduce((a,p)=>a+p.amt,0);
+const baseFee=(s,mo)=>{const x=(s.feeLog||[]).find(f=>mo<=f.until);return x?x.fee:(s.fee||0)};
+const credit=(s,mo)=>(s.credits||[]).filter(c=>c.mo===mo).reduce((a,c)=>a+c.amt,0);
+const feeFor=(s,mo)=>Math.max(0,baseFee(s,mo)-credit(s,mo));
+const dueM=(s,mo)=>s.trial?0:Math.max(0,feeFor(s,mo)-paidM(s,mo));
+const billed=(s,mo)=>!s.trial&&dayOf(s.since||s.joined||Date.now()).slice(0,7)<=mo&&!(s.left&&mo>dayOf(s.left).slice(0,7))&&!(s.away||[]).some(([a,b])=>mo>a&&mo<b);
+const here=()=>students.filter(s=>!s.left);
+const act=()=>mine().filter(s=>!s.left);
+const MODES=['Cash','UPI','Card'];
+const modeOf=p=>MODES.includes(p.mode)?p.mode:'Cash';
+const monthName=mo=>new Date(mo+'-01T00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const rno=(s,i)=>s.id+'-R'+String(i+1).padStart(2,'0');
+const balAfter=(s,i)=>{const ps=s.payments||[],p=ps[i];return Math.max(0,feeFor(s,pMo(p))-ps.filter((q,j)=>pMo(q)===pMo(p)&&(q.t<p.t||(q.t===p.t&&j<=i))).reduce((a,q)=>a+q.amt,0))};
+const waLink=(s,msg)=>{let n=String((s&&s.phone)||'').replace(/\D/g,'');if(n.length===11&&n[0]==='0')n=n.slice(1);if(n.length===10)n='91'+n;return'https://wa.me/'+n+'?text='+encodeURIComponent(msg)};
+const waBtn=(s,msg)=>'<a class="btn alt sm" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(waLink(s,msg))+'">WhatsApp</a>';
+function reportData(){const ss=mine(),cm=curMo();let first=cm;
+  ss.forEach(s=>{const m=dayOf(s.since||s.joined||Date.now()).slice(0,7);if(m<first)first=m;(s.payments||[]).forEach(p=>{if(pMo(p)<first)first=pMo(p)})});
+  const ms=[];let y=+first.slice(0,4),m=+first.slice(5,7);for(;;){const k=y+'-'+String(m).padStart(2,'0');ms.push(k);if(k>=cm)break;if(++m>12){m=1;y++}}
+  return ms.slice(-24).reverse().map(k=>{const r={mo:k,exp:0,Cash:0,UPI:0,Card:0,col:0,due:0};
+    ss.forEach(s=>{(s.payments||[]).forEach(p=>{if(pMo(p)===k){r[modeOf(p)]+=p.amt;r.col+=p.amt}});
+      if(billed(s,k)){r.exp+=feeFor(s,k);r.due+=dueM(s,k)}});return r})}
+async function saveFile(name,data,m){delete m.dataset.ok;let d=null;try{d=typeof claude!=='undefined'?await claude.use('downloads'):null}catch(x){}
+  if(!d){if(typeof claude!=='undefined'){m.textContent='Direct download is not available here.';return}
+    const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);m.textContent='Downloaded '+name;m.dataset.ok='1';return}
+  try{await d.save({filename:name,data});m.textContent='Saved.';m.dataset.ok='1'}catch(x){m.textContent=x&&x.code==='declined'?'Cancelled.':'Could not save the file here.'}}
+function rcBlob(s,i){return new Promise(res=>{const p=s.payments[i],bal=balAfter(s,i),c=document.createElement('canvas');c.width=600;c.height=760;const x=c.getContext('2d'),F='"Plus Jakarta Sans", system-ui, sans-serif';
+  x.fillStyle='#fff';x.fillRect(0,0,600,760);x.fillStyle='#0f5a5a';x.fillRect(0,0,600,110);
+  x.fillStyle='#fff';const bn=billName(s);let fs=34;x.font='800 '+fs+'px '+F;while(x.measureText(bn).width>536&&fs>16){fs--;x.font='800 '+fs+'px '+F}x.fillText(bn,32,58);x.font='500 17px '+F;x.fillText('Payment receipt',32,88);
+  const L=[['Receipt no.',rno(s,i)],['Date',fmtD(dayOf(p.t))+' · '+tm(p.t)],['Student',s.name],['Student ID',s.id],['Seat',s.seat||'–'],['Payment mode',modeOf(p)]];let y=170;
+  L.forEach(([k,v])=>{x.fillStyle='#5d6f78';x.font='500 16px '+F;x.fillText(k,32,y);x.fillStyle='#16252d';x.font='600 20px '+F;x.fillText(String(v).slice(0,30),230,y);y+=52});
+  x.strokeStyle='#d5dee3';x.beginPath();x.moveTo(32,y-20);x.lineTo(568,y-20);x.stroke();
+  x.fillStyle='#5d6f78';x.font='500 16px '+F;x.fillText('Amount received',32,y+22);x.fillStyle='#1d7a4b';x.font='800 44px '+F;x.fillText('₹'+p.amt,32,y+74);
+  x.fillStyle='#5d6f78';x.font='500 16px '+F;x.fillText('Balance for '+monthName(pMo(p)),32,y+120);x.fillStyle=bal>0?'#b3261e':'#1d7a4b';x.font='700 26px '+F;x.fillText(bal>0?'₹'+bal+' due':'Fully paid',32,y+155);
+  x.fillStyle='#5d6f78';x.font='500 14px '+F;x.fillText('Thank you. This is a computer generated receipt.',32,730);
+  c.toBlob(b=>res(b),'image/png')})}
+function showRc(id){const c=$('card'),s=students.find(x=>x.id===id);if(!c||!s)return;
+  const ps=(s.payments||[]).map((p,i)=>({p,i})).sort((a,b)=>b.p.t-a.p.t);
+  c.innerHTML=`<div class="panel"><h2>Receipts · ${esc(s.name)}</h2>${ps.length?`<div class="scroll"><table><tr><th>No.</th><th>Date</th><th>Amount</th><th>Mode</th><th></th></tr>${ps.map(({p,i})=>`<tr><td>${esc(rno(s,i))}</td><td>${fmtD(dayOf(p.t))}</td><td>₹${p.amt}</td><td>${modeOf(p)}</td><td><button class="btn sm" data-dlr="${s.id}|${i}">Download</button> <button class="btn alt sm" data-shr="${s.id}|${i}">Share</button> ${waBtn(s,'Hello '+s.name+', we received ₹'+p.amt+' ('+modeOf(p)+') on '+fmtD(dayOf(p.t))+'. Receipt '+rno(s,i)+'. '+(balAfter(s,i)>0?'Balance for '+monthName(pMo(p))+': ₹'+balAfter(s,i)+'.':'Your fee for '+monthName(pMo(p))+' is fully paid.')+' Thank you. '+billName(s))}</td></tr>`).join('')}</table></div>`:empty('No payments yet.')}<p class="sub" id="rm" role="status"></p></div>`;
+  labels(c);c.scrollIntoView({behavior:'smooth',block:'nearest'})}
+let logFrom='',logTo='',logQ='';
+const fmtD=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const sessions=()=>{const ids=new Set(mine().map(s=>s.id)),by={},out=[];
+  logs.filter(l=>ids.has(l.sid)).slice().sort((a,b)=>a.t-b.t).forEach(l=>{(by[l.sid]=by[l.sid]||[]).push(l)});
+  Object.values(by).forEach(ls=>{let cur=null;ls.forEach(l=>{if(l.type==='in'){if(cur)out.push(cur);cur={sid:l.sid,name:(students.find(x=>x.id===l.sid)||l).name,day:l.day,inT:l.t,outT:0,off:l.off}}else if(cur){cur.outT=l.t;cur.auto=l.auto;out.push(cur);cur=null}else out.push({sid:l.sid,name:l.name,day:l.day,inT:0,outT:l.t})});if(cur)out.push(cur)});
+  return out.sort((a,b)=>(b.inT||b.outT)-(a.inT||a.outT))};
+const logRows=()=>{const q=logQ.trim().toLowerCase();return sessions().filter(r=>(!logFrom||r.day>=logFrom)&&(!logTo||r.day<=logTo)&&(!q||r.name.toLowerCase().includes(q)||r.sid.toLowerCase().includes(q)))};
+const t24=t=>t?new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+const cc=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+function logCsv(rs){const sup=role==='super',head=['Date','Student ID','Name','Seat','Entry time','Exit time','Time spent (minutes)','Status','Late (minutes)','Left early (minutes)'].concat(sup?['Admin']:[]);
+  const eg=edges(),lines=rs.map(r=>{const s=students.find(x=>x.id===r.sid)||{};return[r.day,r.sid,r.name,s.seat||'',t24(r.inT),t24(r.outT),r.inT&&r.outT?Math.round((r.outT-r.inT)/6e4):'',r.inT&&r.outT?(r.auto?'Auto exit':'Completed'):(r.inT?'Still inside':'No entry recorded'),lateFor(eg,s,r.sid,r.day,r.inT)||'',earlyFor(eg,s,r.sid,r.day,r.outT,r.auto)||''].concat(sup?[adminName(s.by)]:[]).map(cc).join(',')});
+  return'\uFEFF'+[head.map(cc).join(',')].concat(lines).join('\r\n')}
+// auto-exit: close any visit still open after closing time
+const closeAt=t=>{const d=new Date(t),[h,m]=rules.close.split(':');d.setHours(+h,+m,0,0);if(d.getTime()<=t)d.setHours(23,59,0,0);return Math.max(d.getTime(),t)};
+async function autoExit(){
+  if(!(db&&ready&&logsReady&&rulesReady)||closingNow||writeDenied)return;closingNow=true;let n=0;
+  try{for(const s of students){const l=last(s.id);if(!l||l.type!=='in')continue;const t=closeAt(l.t);if(Date.now()<=t)continue;
+    const e={sid:s.id,name:s.name,type:'out',t,day:l.day,off:false,auto:true};
+    await db.doc('logs/auto-'+s.id+'-'+l.t).set(e);n++;
+    if(!logs.some(x=>x.auto&&x.sid===e.sid&&x.t===t)){logs.push(e);logs.sort((a,b)=>b.t-a.t)}}}
+  catch(x){writeDenied=true}
+  closingNow=false;if(n)fill()}
+// late / early: measured on the first entry and last exit of a day
+const clock=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
+const lateMin=(s,t)=>{if(!s||!s.from||!s.to)return 0;const m=clock(t),x=m-mins(s.from);return x>rules.grace&&m<=mins(s.to)?x:0};
+const earlyMin=(s,t)=>{if(!s||!s.from||!s.to)return 0;const m=clock(t),x=mins(s.to)-m;return x>rules.grace&&m>=mins(s.from)?x:0};
+const edges=()=>{const o={};logs.forEach(l=>{if(l.type!=='in')return;const k=l.sid+'|'+l.day,v=o[k]||(o[k]={first:l.t,lastIn:l.t});v.first=Math.min(v.first,l.t);v.lastIn=Math.max(v.lastIn,l.t)});return o};
+const lateFor=(e,s,sid,day,t)=>{const v=e[sid+'|'+day];return t&&v&&v.first===t?lateMin(s,t):0};
+const earlyFor=(e,s,sid,day,t,auto)=>{const v=e[sid+'|'+day];return t&&!auto&&v&&dayOf(t)===day&&v.lastIn<=t?earlyMin(s,t):0};
+const lateTag=n=>n?' <span class="tag bad">Late '+dur(n*6e4)+'</span>':'';
+const earlyTag=n=>n?' <span class="tag bad">Early '+dur(n*6e4)+'</span>':'';
+const autoTag=a=>a?' <span class="tag">Auto exit</span>':'';
+// days older than the loaded scans are unknown, not absent (only the online database is capped)
+const cutDay=()=>hosted&&logs.length>=CAP?logs[logs.length-1].day:'';
+// monthly P / A sheet
+function sheetData(mo){
+  const y=+mo.slice(0,4),m=+mo.slice(5,7),n=new Date(y,m,0).getDate(),today=dayOf(Date.now()),cut=cutDay();
+  const came=new Set(logs.filter(l=>l.type==='in'&&l.day.startsWith(mo)).map(l=>l.sid+'|'+l.day));
+  const [ch,cm]=rules.close.split(':'),over=new Date().setHours(+ch,+cm,0,0)<Date.now();
+  const list=[...Array(n)].map((_,i)=>mo+'-'+String(i+1).padStart(2,'0'));
+  return{list,rows:mine().filter(s=>!s.left||dayOf(s.left).slice(0,7)>=mo||list.some(d=>came.has(s.id+'|'+d))).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>{const join=dayOf(s.joined||0);
+    const c=list.map(d=>came.has(s.id+'|'+d)?'P':closedName(d)&&d>=join?'H':(d<join||d>today||(s.left&&d>dayOf(s.left))||(d===today&&!over)||(cut&&d<=cut))?'':'A');
+    return{s,c,p:c.filter(x=>x==='P').length,a:c.filter(x=>x==='A').length}})}}
+function sheetCsv(mo,id){const d=sheetData(mo),rs=d.rows.filter(r=>!id||r.s.id===id);
+  return'\uFEFF'+[['Library World attendance',monthName(mo)].map(cc).join(','),['Student ID','Name','Seat'].concat(d.list.map(x=>+x.slice(8)),['Present','Absent']).map(cc).join(',')]
+    .concat(rs.map(r=>[r.s.id,r.s.name,r.s.seat||''].concat(r.c,[r.p,r.a]).map(cc).join(','))).join('\r\n')}
+// students who have not come for N or more days
+function absentRows(){const today=dayOf(Date.now()),seen={},cut=cutDay();
+  logs.forEach(l=>{if(l.type==='in'&&(!seen[l.sid]||l.day>seen[l.sid]))seen[l.sid]=l.day});
+  return act().filter(s=>!inside(s)).map(s=>{const lv=seen[s.id]||'',join=dayOf(s.joined||Date.now()),from=lv||(cut&&join<cut?cut:join);
+    return{s,lv,cut:!lv&&cut&&join<cut?cut:'',gap:openDaysBetween(from,today)}}).filter(r=>r.gap>=absDays).sort((a,b)=>b.gap-a.gap)}
+// seat map
+const seatKey=x=>String(x||'').trim().toLowerCase();
+function seatList(){const used=here().map(s=>String(s.seat||'').trim()).filter(Boolean);
+  const total=Math.min(500,rules.seats||Math.max(0,...used.filter(x=>/^\d+$/.test(x)).map(Number)));
+  const all=Array.from({length:total},(_,i)=>String(i+1)),have=new Set(all.map(seatKey));
+  used.forEach(x=>{if(!have.has(seatKey(x))){have.add(seatKey(x));all.push(x)}});
+  return all.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
+const booked=x=>here().filter(s=>seatKey(s.seat)===seatKey(x)).sort((a,b)=>mins(a.from||'00:00')-mins(b.from||'00:00'));
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function openSlots(x){const out=[];let at=mins(rules.open);const end=mins(rules.close);
+  booked(x).forEach(s=>{const a=s.from?mins(s.from):at,b=s.to?mins(s.to):end;if(a>at&&at<end)out.push(hm(at)+'–'+hm(Math.min(a,end)));at=Math.max(at,b)});
+  if(at<end)out.push(hm(at)+'–'+hm(end));return out}
+const freeSeats=(from,to)=>seatList().filter(x=>!booked(x).some(s=>!s.from||(mins(s.from)<mins(to)&&mins(from)<mins(s.to))));
+// renewals: fees are per calendar month; a date set by hand takes priority
+const monthEnd=mo=>dayOf(new Date(+mo.slice(0,4),+mo.slice(5,7),0));
+const addDay=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return dayOf(x)};
+function expiry(s){
+  if(s.until)return s.until;
+  if(s.trial)return addDay(dayOf(s.joined||Date.now()),(s.trialDays||3)-1);
+  if(!(s.fee>0))return'';
+  const first=dayOf(s.since||s.joined||Date.now()).slice(0,7);
+  for(let mo=curMo();mo>=first;mo=addDay(mo+'-01',-1).slice(0,7))if(dueM(s,mo)===0)return monthEnd(mo);
+  return''}
+function renewal(s){const e=expiry(s),today=dayOf(Date.now());
+  if(!e)return{e,k:s.fee>0?0:3,cls:s.fee>0?'bad':'',txt:s.fee>0?'Not paid yet':'No fee set'};
+  const n=Math.round((new Date(e)-new Date(today))/864e5);
+  return n<0?{e,k:0,cls:'bad',txt:'Expired'}:n<7?{e,k:1,cls:'bad',txt:n?'Expires in '+n+' d':'Expires today'}:{e,k:2,cls:'ok',txt:'Active'}}
+const expText=s=>{const e=expiry(s);return e?'Valid till '+fmtD(e):(s.fee>0?'Not paid yet':'No expiry')};
+// study hours: a forgotten exit counts only up to the end of the student's slot
+function studyMs(s,mo){let inT=0,total=0;const now=Date.now();
+  const add=(out,auto)=>{if(auto&&s.to){const d=new Date(inT),[h,m]=s.to.split(':');d.setHours(+h,+m,0,0);out=Math.min(out,Math.max(inT,d.getTime()))}if(dayOf(inT).startsWith(mo))total+=out-inT;inT=0};
+  logs.filter(l=>l.sid===s.id).sort((a,b)=>a.t-b.t).forEach(l=>{if(l.type==='in')inT=l.t;else if(inT)add(l.t,l.auto)});
+  if(inT&&now<closeAt(inT))add(now,false);return total}
+const noticeList=()=>notices.slice().sort((a,b)=>b.joined-a.joined);
+const noticeHtml=n=>`<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.text)}</div><div class="sub">${fmtD(dayOf(n.joined))} · ${esc(n.name)}</div>`;
+const whoNow=()=>tab==='me'&&me?students.find(x=>x.id===me.id):role==='super'?adm:admins.find(a=>a.uid===adminUid);
+const emailForm=()=>{const w=whoNow()||{};return `<div class="panel"><h2>My profile</h2><form class="row" id="fem"><label>Email<input name="email" type="email" value="${esc(w.email||'')}" autocomplete="email" placeholder="name@example.com"></label><button class="btn">Save email</button></form><div id="emsg2" class="sub" role="status" style="margin-top:8px"></div></div>`};
+const pwForm=(min)=>`<div class="panel"><h2>Change password</h2><form class="row" id="fpw"><label>Current password<input name="old" type="password" autocomplete="current-password" required></label><label>New password<input name="pw" type="password" minlength="${min}" autocomplete="new-password" required></label><label>Type new password again<input name="pw2" type="password" minlength="${min}" autocomplete="new-password" required></label><button class="btn">Change password</button></form><div id="pmsg" class="sub" role="status" style="margin-top:8px"></div></div>`;
+// closed days: listed holidays plus the weekly day off
+const closedName=d=>{const x=holidays.find(y=>y.d===d);if(x)return x.name;return rules.off!==undefined&&rules.off!==''&&new Date(d+'T12:00').getDay()===+rules.off?'Weekly off':''};
+const openDaysBetween=(a,b)=>{let n=0;for(let d=addDay(a,1),i=0;d<=b&&i<800;d=addDay(d,1),i++)if(!closedName(d))n++;return n};
+// closing-day report
+function dayReport(day){
+  const mineS=mine(),ids=new Set(mineS.map(s=>s.id)),hours=Array.from({length:24},()=>new Set()),vis=new Set(),money={Cash:0,UPI:0,Card:0};let inNow=0,late=0,count=0;
+  const eg=edges();
+  sessions().filter(r=>r.day===day&&r.inT).forEach(r=>{const s=mineS.find(x=>x.id===r.sid);vis.add(r.sid);if(lateFor(eg,s,r.sid,r.day,r.inT))late++;
+    let out=r.outT||Math.min(Date.now(),closeAt(r.inT));if(!r.outT&&Date.now()<closeAt(r.inT))inNow++;
+    if(r.auto&&s&&s.to){const d=new Date(r.inT),[a,b]=s.to.split(':');d.setHours(+a,+b,0,0);out=Math.min(out,Math.max(r.inT,d.getTime()))}
+    const end=dayOf(out)===day?new Date(out-1).getHours():23;for(let k=new Date(r.inT).getHours();k<=Math.max(new Date(r.inT).getHours(),end);k++)hours[k].add(r.sid)});
+  mineS.forEach(s=>(s.payments||[]).forEach(p=>{if(dayOf(p.t)===day){money[modeOf(p)]+=p.amt;count++}}));
+  const by=hours.map((x,i)=>({i,n:x.size})),max=Math.max(0,...by.map(x=>x.n));
+  return{day,visited:vis.size,inNow,late,by,max,peak:by.filter(x=>max&&x.n===max).map(x=>hm(x.i*60)+'–'+hm((x.i+1)*60)),money,total:money.Cash+money.UPI+money.Card,count,joined:mineS.filter(s=>s.joined&&dayOf(s.joined)===day).length}}
+const reportText=r=>['Library World, '+fmtD(r.day)+(closedName(r.day)?' ('+closedName(r.day)+')':''),'Students visited: '+r.visited,'Peak: '+(r.max?r.peak.join(', ')+' ('+r.max+' students)':'no visits'),'Money collected: ₹'+r.total+' (Cash ₹'+r.money.Cash+', UPI ₹'+r.money.UPI+', Card ₹'+r.money.Card+')','Payments: '+r.count,'Late arrivals: '+r.late,'New students: '+r.joined,'Still inside: '+r.inNow].join('\n');
+// backup and restore
+const BK=['students','logs','settings','admins','waiting','notices','holidays'];
+function backupData(){const d={students:{},logs:{},settings:{},admins:{},waiting:{},notices:{},holidays:{}};
+  students.forEach(s=>d.students[s.id]=s);logs.forEach(l=>{const{_id,...x}=l;d.logs[_id||'l-'+l.sid+'-'+l.t+'-'+l.type]=x});
+  admins.forEach(a=>d.admins[a.uid]=a);waiting.forEach(w=>d.waiting[w.id]=w);notices.forEach(n=>d.notices[n.id]=n);holidays.forEach(x=>d.holidays[x.d]=x);
+  if(adm)d.settings.super=adm;d.settings.rules=rules;return{app:'library-world',version:1,made:Date.now(),data:d}}
+function readBackup(text){const b=JSON.parse(text);if(!b||b.app!=='library-world'||!b.data||!b.data.students)throw 0;
+  const num=v=>Math.max(0,+v||0),safe=/^[A-Za-z0-9_.-]+$/;
+  BK.forEach(k=>{const o=b.data[k]||{};b.data[k]=Object.fromEntries(Object.entries(o).filter(([id,v])=>safe.test(id)&&v&&typeof v==='object'))});
+  b.data.students=Object.fromEntries(Object.entries(b.data.students).filter(([id,s])=>s.id===id));
+  Object.values(b.data.students).forEach(s=>{s.fee=num(s.fee);s.trialDays=num(s.trialDays)||3;s.payments=(Array.isArray(s.payments)?s.payments:[]).map(p=>({...p,amt:num(p.amt),t:num(p.t)}))});
+  return b}
+async function doRestore(data){
+  if(!hosted){const before={};
+    try{BK.forEach(k=>{before[k]=localStorage.getItem('stacks-'+k);localStorage.setItem('stacks-'+k,JSON.stringify({...JSON.parse(before[k]||'{}'),...data[k]}))})}
+    catch(e){Object.entries(before).forEach(([k,v])=>{try{v===null?localStorage.removeItem('stacks-'+k):localStorage.setItem('stacks-'+k,v)}catch(x){}});throw e}
+    location.reload();return}
+  for(const k of BK)for(const[id,v]of Object.entries(data[k]))await db.doc(k+'/'+id).set(v)}
+const restoreBox='<label>Backup file<input type="file" id="rf" accept=".json,application/json"></label><button type="button" class="btn alt" id="rgo">Restore</button>';
+function editCard(id){const s=students.find(x=>x.id===id),c=$('card');if(!s||!c)return;
+  c.innerHTML=`<div class="panel"><h2>Edit ${esc(s.name)}</h2><form class="row" id="fe" data-id="${esc(s.id)}"><label>Name<input name="name" value="${esc(s.name)}" required></label><label>Phone<input name="phone" type="tel" value="${esc(s.phone||'')}"></label><label>Email<input name="email" type="email" value="${esc(s.email||'')}"></label><label>Seat no.<input name="seat" value="${esc(s.seat||'')}" required></label><label>From<input name="from" type="time" value="${esc(s.from||'09:00')}" required></label><label>To<input name="to" type="time" value="${esc(s.to||'18:00')}" required></label>${s.trial?'':`<label>Monthly fee (₹)<input name="fee" type="number" min="0" value="${+s.fee||0}" required></label>`}<label>Referred by (optional)<input name="ref" list="people" value="${esc(s.ref||'')}"></label><label>New photo (optional)<input name="photo" type="file" accept="image/*"></label><button class="btn">Save changes</button><button type="button" class="btn alt" data-close="1">Cancel</button></form><p class="sub">A new fee applies from this month. Earlier months keep the old fee.</p><div id="emsg" class="sub" role="status"></div></div>`;
+  c.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function resetCard(id){const s=students.find(x=>x.id===id),c=$('card');if(!s||!c)return;
+  c.innerHTML=`<div class="panel"><h2>Reset password · ${esc(s.name)}</h2><form class="row" id="frp" data-id="${esc(s.id)}"><label>New password for login ${esc(s.uid||'')}<input name="pw" minlength="4" autocomplete="off" required></label><button class="btn">Save password</button><button type="button" class="btn alt" data-close="1">Cancel</button></form><div id="emsg" class="sub" role="status" style="margin-top:8px"></div></div>`;
+  c.scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function patchStudent(id,d){await db.doc('students/'+id).update(d);const s=students.find(x=>x.id===id);if(s)Object.assign(s,d)}
+async function referralCredit(s){
+  const amt=Math.round(+rules.discount||0),m=String(s.ref||'').match(/\((LIB-\d+)\)\s*$/),r=m&&students.find(x=>x.id===m[1]),key=s.id+'|'+s.joined;
+  if(!amt||!r||r.left||r.id===s.id||(s.payments||[]).length||(r.credits||[]).some(c=>c.from===key))return;
+  try{await patchStudent(r.id,{credits:(r.credits||[]).concat([{mo:addDay(monthEnd(curMo()),1).slice(0,7),amt,from:key}])})}catch(x){}}
+function remind(){const b=$('remind');if(!b)return;let t=0;try{t=+localStorage.getItem('lw-backup')||0}catch(e){}
+  const [ch,cm]=rules.close.split(':'),due=adminOn&&Date.now()>=new Date().setHours(+ch,+cm,0,0)-18e5&&!(t&&dayOf(t)===dayOf(Date.now()));
+  const html=due?`<div class="panel row"><b>No backup taken today.</b>${role==='super'?'<button class="btn sm" data-go="backup">Open Backup</button>':'<span>Ask the super admin to take one.</span>'}</div>`:'';
+  if(b.dataset.h!==html){b.dataset.h=html;b.innerHTML=html}}
+// log out automatically when nobody is using the page
+let IDLE=5*60000,lastAct=Date.now();
+['pointerdown','keydown','input'].forEach(n=>document.addEventListener(n,()=>{lastAct=Date.now()},true));
+function idleCheck(){if(!(adminOn||me)||Date.now()-lastAct<IDLE)return;const was=scanning;adminOn=false;role=null;adminUid='';me=null;tab='scan';pendingWait=null;restoreData=null;delId=null;shell();if(was)startCam()}
+setInterval(idleCheck,10000);
+function labels(root){root.querySelectorAll('table').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))})}
+
+const TABS=()=>[['scan','Scan'],['me',me?'My page':'Student login']].concat(adminOn?(role==='super'?[['all','All data'],['admins','Admins']]:[]).concat([['students','Students'],['seats','Seat QR'],['records','Daily records'],['log','Attendance log'],['sheet','Monthly sheet'],['absent','Absent'],['map','Seat map'],['wait','Waiting list'],['renew','Renewals'],['refs','Referrals'],['notice','Notices'],['pw','My password'],['report','Closing report'],['holiday','Holidays'],...(role==='super'?[['backup','Backup']]:[]),['rules','Settings'],['fees','Fees & days'],['due','Fee reminders'],['rep','Collection report'],['out','Log out']]):[['admin','Admin login']]);
+const GROUPS=[['Students',['students','map','wait','renew','refs','seats']],['Attendance',['records','log','sheet','absent','report','holiday']],['Money',['fees','due','rep']],['Settings',['rules','notice','pw','backup','admins','all']]];
+function nav(){const list=TABS(),T=Object.fromEntries(list),b=k=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${T[k]}</button>`;
+  if(!adminOn){$('nav').innerHTML='<div class="navrow">'+list.map(x=>b(x[0])).join('')+'</div>';return}
+  const cur=GROUPS.find(g=>g[1].includes(tab));
+  $('nav').innerHTML='<div class="navrow">'+b('scan')+b('me')+GROUPS.map(([n,ks])=>`<button role="tab" aria-selected="${!!cur&&cur[0]===n}" data-go="${ks.find(k=>T[k])}">${n}</button>`).join('')+b('out')+'</div>'+(cur?'<div class="navrow two">'+cur[1].filter(k=>T[k]).map(b).join('')+'</div>':'');remind()}
+
+const people=()=>`<datalist id="people">${mine().map(s=>`<option value="${esc(s.name+' ('+s.id+')')}">`).join('')}</datalist>`;
+function shell(){
+  stopCam();nav();lastMsg=null;const m=$('main');
+  if(tab==='scan')m.innerHTML=`<div class="panel"><h2>Scan your QR</h2><p class="sub" style="margin:0 0 10px">Scan the QR on your seat with the camera. First scan marks entry, next scan marks exit.</p>
+  <video id="v" playsinline muted></video><div class="row"><button class="btn" id="cam">Start camera</button><span class="stat" id="cnt"></span></div>
+  <div id="res" role="status"></div>
+  ${adminOn?'<div class="ids"><input id="mid" placeholder="Seat number" aria-label="Seat number"><button class="btn alt" id="mgo">Mark</button></div>':'<p class="sub">QR not working? Ask the admin to mark you.</p>'}</div>
+  <div class="panel"><h2>Inside now</h2><div id="list"></div></div>`;
+  if(tab==='students')m.innerHTML=`<div class="panel"><h2>Add student</h2><p class="sub" style="margin:0 0 10px">One seat has one QR. Several students can share a seat if their time slots do not overlap.</p><form class="row" id="fs"><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel"></label><label>Email<input name="email" type="email" autocomplete="off" placeholder="name@example.com"></label><label>Seat no.<input name="seat" required></label><label>From<input name="from" type="time" value="09:00" required></label><label>To<input name="to" type="time" value="18:00" required></label><label>Photo (optional)<input name="photo" type="file" accept="image/*"></label><label>Student type<select name="kind"><option value="regular">Regular</option><option value="trial">Trial</option></select></label><label>Trial days<input name="tdays" type="number" min="1" max="30" value="3"></label><label>Monthly fee (₹, regular only)<input name="fee" type="number" min="0" value="0" required></label><label>Student user ID<input name="uid" autocomplete="off" required></label><label>Password<input name="pw" minlength="4" autocomplete="off" required></label><label>Referred by (optional)<input name="ref" list="people"></label><button class="btn">Add student</button></form>${people()}</div><div id="card"></div><div id="list"></div>`;
+  if(tab==='log')m.innerHTML=`<div class="panel row"><label>From date<input type="date" id="lf" value="${logFrom}"></label><label>To date<input type="date" id="lt" value="${logTo}"></label><label>Student name or ID<input id="lq" value="${esc(logQ)}" placeholder="Search" autocomplete="off"></label><button class="btn" id="dl">Download CSV</button></div><div class="panel"><span class="stat" id="ls"></span><p class="sub" id="dm" style="margin:6px 0 0" role="status">Every entry and exit with date, time and time spent. The CSV opens in Excel and Google Sheets. To print or save as PDF, use Export → PDF.</p></div><div id="list"></div>`;
+  if(tab==='sheet')m.innerHTML=`<div class="panel row"><label>Month<input type="month" id="sm" value="${shMo}" max="${curMo()}"></label><button class="btn" id="sdl">Download full sheet</button></div><p class="sub" id="sdm" role="status">P = came, A = absent, H = library closed. Blank = before joining, a future day, or today before closing time. Use the button beside a name to get one student's sheet for parents.</p><div id="list"></div>`;
+  if(tab==='absent')m.innerHTML=`<div class="panel row"><label>Not seen for at least (days)<input type="number" id="ab" min="1" max="90" value="${absDays}"></label><span class="stat" id="as"></span></div><div id="list"></div>`;
+  if(tab==='rules')m.innerHTML=`<div class="panel"><h2>Settings</h2><p class="sub" style="margin:0 0 10px">Anyone still inside after closing time is marked out at closing time. Late means the first entry of the day is more than the allowed minutes after the slot starts. Early means the last exit is more than that before the slot ends.</p><form class="row" id="fr"><label>Total seats<input name="seats" type="number" min="0" max="500" value="${+rules.seats||''}" placeholder="e.g. 40"></label><label>Opening time<input name="open" type="time" value="${esc(rules.open)}" required></label><label>Closing time<input name="close" type="time" value="${esc(rules.close)}" required></label><label>Referral discount (₹, 0 = none)<input name="discount" type="number" min="0" value="${+rules.discount||0}"></label><label>Allowed minutes late or early<input name="grace" type="number" min="0" max="120" value="${+rules.grace}" required></label><button class="btn">Save</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div></div>`;
+  if(tab==='map')m.innerHTML=`<div id="list"></div>`;
+  if(tab==='wait')m.innerHTML=`<div class="panel"><h2>Add to waiting list</h2><form class="row" id="fw"><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel"></label><label>Preferred from<input name="from" type="time" value="09:00" required></label><label>Preferred to<input name="to" type="time" value="18:00" required></label><label>Referred by (optional)<input name="ref" list="people"></label><label>Note (optional)<input name="note"></label><button class="btn">Add</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div>${people()}</div><div id="list"></div>`;
+  if(tab==='renew')m.innerHTML=`<div id="list"></div>`;
+  if(tab==='refs')m.innerHTML=`<div class="panel"><h2>Referral note</h2><p class="sub" style="margin:0 0 10px">${+rules.discount?'When a referred student makes their first payment, the student who brought them gets ₹'+(+rules.discount)+' off next month. Pick the referrer from the list.':'Set a referral discount in Settings to take it off automatically.'}</p><form class="row" id="fref"><label>New student<select name="sid" required><option value="">Choose…</option>${act().map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.id)}</option>`).join('')}</select></label><label>Brought by<input name="ref" list="people" placeholder="Name (leave empty to clear)"></label><button class="btn">Save</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div>${people()}</div><div id="list"></div>`;
+  if(tab==='records')m.innerHTML=`<div class="panel row"><label>Date<input type="date" id="rd" value="${recDay}"></label><span class="stat" id="rs"></span></div><div id="list"></div>`;
+  if(tab==='fees')m.innerHTML=`<div id="card"></div><div id="list"></div>`;
+  if(tab==='due')m.innerHTML=`<div id="list"></div>`;
+  if(tab==='rep')m.innerHTML=`<div class="panel row"><button class="btn" id="rdl">Download CSV</button><span class="sub" id="rdm" role="status"></span></div><div id="list"></div>`;
+  restoreData=null;
+  if(tab==='pw')m.innerHTML=emailForm()+pwForm(6);
+  if(tab==='report')m.innerHTML=`<div class="panel row"><label>Date<input type="date" id="cd" value="${repDay}"></label><button class="btn" id="cdl">Download report</button><a class="btn alt" id="cwa" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Send on WhatsApp</a></div><p class="sub" id="cdm" role="status"></p><div id="list"></div>`;
+  if(tab==='holiday')m.innerHTML=`<div class="panel"><h2>Add holiday</h2><form class="row" id="fhd"><label>From<input name="from" type="date" required></label><label>To (optional)<input name="to" type="date"></label><label>Reason<input name="name" maxlength="60" placeholder="e.g. Diwali" required></label><button class="btn">Add</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div></div><div class="panel row"><label>Weekly day off<select id="wo">${[['','None'],['0','Sunday'],['1','Monday'],['2','Tuesday'],['3','Wednesday'],['4','Thursday'],['5','Friday'],['6','Saturday']].map(([v,n])=>`<option value="${v}" ${String(rules.off??'')===v?'selected':''}>${n}</option>`).join('')}</select></label></div><div id="list"></div>`;
+  if(tab==='backup')m.innerHTML=`<div class="panel"><h2>Back up</h2><p class="sub" style="margin:0 0 10px">Saves all students, photos, attendance, payments and settings to one file. Keep it somewhere other than this computer, and keep it private.</p><button class="btn" id="bk">Download backup</button><div id="bkm" class="sub" role="status" style="margin-top:8px"></div></div><div class="panel"><h2>Restore</h2><p class="sub" style="margin:0 0 10px">Adds everything in a backup file to this device. Where the same record exists in both, the backup copy replaces it.</p><div class="row">${restoreBox}</div><div id="rmsg" class="sub" role="status" style="margin-top:8px"></div></div>`;
+  if(tab==='notice')m.innerHTML=`<div class="panel"><h2>Post a notice</h2><p class="sub" style="margin:0 0 10px">Every student sees it on their My page until you remove it.</p><form class="row" id="fn"><label>Message<input name="text" maxlength="500" placeholder="e.g. Library closed on 25 December" required></label><button class="btn">Post</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div></div><div id="list"></div>`;
+  if(tab==='me')m.innerHTML=me?`<div id="list"></div>${emailForm()}${pwForm(4)}`:`<div class="panel"><h2>Student login</h2><form class="row" id="fl"><label>User ID<input name="uid" autocomplete="username" required></label><label>Password<input name="pw" type="password" autocomplete="current-password" required></label><button class="btn">Log in</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div></div>`;
+  if(tab==='admin')m.innerHTML=`<div class="panel"><h2>${adm?'Admin login':'Create super admin account'}</h2><form class="row" id="fa"><label>Admin ID<input name="uid" autocomplete="username" required></label><label>Password<input name="pw" type="password" minlength="6" autocomplete="${adm?'current-password':'new-password'}" required></label><button class="btn">${adm?'Log in':'Create super admin'}</button></form><div id="msg" class="sub" role="status" style="margin-top:8px">${!adm&&!isAdmin?'The admin account is not set up yet. Ask the page owner to create it.':(adm?'':'Choose an ID and a password of at least 6 characters.')}</div></div>${!adm&&isAdmin?`<div class="panel"><h2>Or restore a backup</h2><div class="row">${restoreBox}</div><div id="rmsg" class="sub" role="status" style="margin-top:8px"></div></div>`:''}`;
+  if(tab==='seats')m.innerHTML='<div class="panel"><h2>Seat QR</h2><form class="row" id="fq"><label>Seat number<input name="seat" required></label><button class="btn">Show QR</button></form></div><div id="card"></div><div id="list"></div>';
+  if(tab==='all')m.innerHTML='<div id="list"></div>';
+  if(tab==='admins')m.innerHTML=`<div class="panel"><h2>Create admin</h2><form class="row" id="fc"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" autocomplete="off" placeholder="name@example.com"></label><label>Admin ID<input name="uid" autocomplete="off" required></label><label>Password<input name="pw" minlength="6" autocomplete="off" required></label><button class="btn">Create admin</button></form><div id="msg" class="sub" role="status" style="margin-top:8px"></div></div><div id="list"></div>`;
+  fill();
+}
+function meView(){
+  const s=students.find(x=>x.id===me.id);if(!s||s.left){me=null;shell();return''}
+  const mo=dayOf(Date.now()).slice(0,7),b=dueM(s,mo),l=last(s.id),on=l&&l.type==='in';
+  const prev=dayOf(new Date(+mo.slice(0,4),+mo.slice(5,7)-2,1)).slice(0,7),hrs=studyMs(s,mo),was=studyMs(s,prev),d=days(s.id,mo),nl=noticeList();
+  return(nl.length?`<div class="panel" style="border-color:var(--accent);border-width:2px"><h2>Notices</h2>${nl.map(n=>'<div style="margin-bottom:8px">'+noticeHtml(n)+'</div>').join('')}</div>`:'')+`<div class="panel"><h2>Study hours in ${monthName(mo)}</h2><div style="font:800 34px Fraunces,sans-serif">${dur(hrs)}</div><p class="sub" style="margin:0">${d?d+' day(s) · about '+dur(hrs/d)+' a day':'Mark your first entry to start counting.'}${was?' · last month '+dur(was):''}</p></div><div class="panel"><h2>${pic(s,'big')}${esc(s.name)}${tTag(s)}</h2><p class="sub" style="margin:0">ID ${esc(s.id)} · ${esc(s.email||'no email')} · Seat ${esc(s.seat||'–')} · Time slot ${esc(slot(s))} · ${expText(s)}</p><div class="row" style="margin:14px 0"><span class="sub">To mark ${on?'exit':'entry'}, scan the QR on your seat from the Scan page.</span><button class="btn alt" data-act="logout">Log out</button></div><label style="max-width:280px">Change my photo<input type="file" accept="image/*" id="myph"></label>${lastMsg?`<div id="res" class="${lastMsg.kind}" style="display:block"><b>${esc(lastMsg.title)}</b><span class="sub">${esc(lastMsg.msg)}</span></div>`:''}<p class="sub">${on?'You are inside since '+tm(l.t)+'. ':''}Days this month: ${days(s.id,mo)} · ${s.trial?(tleft(s)>0?'Trial: '+tleft(s)+' day(s) left':'Trial ended. Ask the admin to make you regular.'):'Fee due: ₹'+Math.max(0,b)}</p></div>`}
+function fillAll(){
+  const today=dayOf(Date.now()),known=['super'].concat(admins.map(a=>a.uid));
+  const gs=[{n:'Super admin',f:s=>s.by==='super'}].concat(admins.map(a=>({n:a.name||a.uid,f:s=>s.by===a.uid}))).concat(students.some(s=>!known.includes(s.by))?[{n:'Unassigned',f:s=>!known.includes(s.by)}]:[]);
+  const rows=gs.map(g=>{const ss=students.filter(g.f),on=ss.filter(s=>!s.left);return{n:g.n,c:on.length,cin:on.filter(inside).length,paid:ss.reduce((a,s)=>a+paidM(s,curMo()),0),due:ss.filter(s=>billed(s,curMo())).reduce((a,s)=>a+dueM(s,curMo()),0)}});
+  const tot=k=>rows.reduce((a,r)=>a+r[k],0),vis=new Set(logs.filter(l=>l.day===today&&l.type==='in').map(l=>l.sid)).size;
+  $('list').innerHTML=`<div class="panel"><h2>All data</h2><p class="sub" style="margin:0">${tot('c')} students (${here().filter(s=>s.trial).length} on trial) · ${tot('cin')} inside now · ${vis} visited today · ₹${tot('paid')} collected this month · ₹${tot('due')} due this month · ${admins.length} admins</p></div><div class="scroll"><table><tr><th>Admin</th><th>Students</th><th>Inside now</th><th>Collected</th><th>Due</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${r.c}</td><td>${r.cin}</td><td>₹${r.paid}</td><td>₹${r.due}</td></tr>`).join('')}</table></div><p class="sub">Open Students, Daily records and Fees & days to see every student's details.</p>`;labels($('list'))
+}
+function fillAdmins(){
+  $('list').innerHTML=admins.length?`<div class="scroll"><table><tr><th>Admin</th><th>Students</th><th></th></tr>${admins.map(a=>`<tr><td><b>${esc(a.name||a.uid)}</b><div class="sub">login: ${esc(a.uid)} · ${esc(a.email||'no email')}</div></td><td>${here().filter(s=>s.by===a.uid).length}</td><td><button class="btn alt sm" data-deladm="${esc(a.uid)}">${delAdm===a.uid?'Tap to confirm':'Remove'}</button></td></tr>`).join('')}</table></div>`:empty('No admins yet. Create the first one above.');labels($('list'))
+}
+function fill(){
+  remind();
+  if(tab==='me'){if(me){const l=$('list');if(l)l.innerHTML=meView()}return}
+  if(tab==='admin'||tab==='rules'||tab==='pw')return;
+  if(tab==='backup'){let t=0;try{t=+localStorage.getItem('lw-backup')||0}catch(e){}const n=$('bkm');if(n&&!n.textContent)n.textContent=students.length+' students · '+logs.length+' scans · '+(t?'last backup '+fmtD(dayOf(t)):'no backup yet on this device')+(cutDay()?' · only the latest '+CAP+' scans are included':'');return}
+  if(tab==='report'){const r=dayReport(repDay),a=$('cwa');a.href='https://wa.me/?text='+encodeURIComponent(reportText(r));
+    const used=r.by.filter(x=>x.n),from=used.length?used[0].i:0,to=used.length?used[used.length-1].i:-1;
+    $('list').innerHTML=`<div class="panel"><h2>${fmtD(repDay)}${closedName(repDay)?' · '+esc(closedName(repDay)):''}</h2><div class="row" style="gap:28px">${[['Visited',r.visited],['Collected','₹'+r.total],['Late arrivals',r.late],['New students',r.joined],['Still inside',r.inNow]].map(([k,v])=>`<div><div class="sub">${k}</div><div style="font:800 28px 'Fraunces',sans-serif">${v}</div></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${r.count} payment(s): Cash ₹${r.money.Cash} · UPI ₹${r.money.UPI} · Card ₹${r.money.Card}</p></div><div class="panel"><h2>Peak hours</h2>${r.max?`<p class="sub" style="margin:0 0 8px">Busiest: ${r.peak.join(', ')} with ${r.max} student(s)</p>${r.by.slice(from,to+1).map(x=>`<div class="peak"><span>${hm(x.i*60)}–${hm((x.i+1)*60)}</span><i style="width:${Math.round(x.n/r.max*60)}%"></i><span>${x.n}</span></div>`).join('')}`:'<p class="sub">No visits on this date.</p>'}</div>`;return}
+  if(tab==='holiday'){const l=holidays.slice().sort((a,b)=>b.d.localeCompare(a.d));$('list').innerHTML=l.length?`<div class="scroll"><table><tr><th>Date</th><th>Reason</th><th></th></tr>${l.map(x=>`<tr><td><b>${fmtD(x.d)}</b></td><td>${esc(x.name)}</td><td><button class="btn alt sm" data-delh="${esc(x.d)}">${delId===x.d?'Tap to confirm':'Remove'}</button></td></tr>`).join('')}</table></div>`:empty('No holidays added.');labels($('list'));return}
+  if(tab==='notice'){const l=noticeList();$('list').innerHTML=l.length?l.map(n=>`<div class="panel">${noticeHtml(n)}${role==='super'||n.by===adminUid?`<button class="btn alt sm" data-deln="${esc(n.id)}">${delId===n.id?'Tap to confirm':'Remove'}</button>`:''}</div>`).join(''):empty('No notices posted.');return}
+  if(tab==='seats'){const ss=[...new Set(act().map(s=>(s.seat||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('list').innerHTML=ss.length?`<div class="scroll"><table><tr><th>Seat</th><th>Booked by</th><th></th></tr>${ss.map(x=>`<tr><td><b>${esc(x)}</b></td><td>${act().filter(s=>(s.seat||'').trim().toLowerCase()===x.toLowerCase()).map(s=>esc(s.name)+' <span class="sub">'+esc(slot(s))+'</span>').join('<br>')}</td><td><button class="btn sm" data-seat="${esc(x)}">Seat QR</button></td></tr>`).join('')}</table></div>`:empty('No seats yet. Add students with seat numbers, or enter a seat above.');labels($('list'));return}
+  if(tab==='all'||tab==='admins'){if(ready)(tab==='all'?fillAll:fillAdmins)();else $('list').innerHTML=empty('Loading records…');return}
+  if(!ready&&tab!=='scan'){const l=$('list');if(l)l.innerHTML=empty('Loading records…');return}
+  if(tab==='scan'){const n=here().filter(inside);const c=$('cnt');if(c)c.textContent=n.length+' inside now';
+    $('list').innerHTML=!adminOn?'<div class="sub">Names and photos are shown only after login.</div>':n.length?n.map(s=>`<div class="row" style="padding:4px 0">${pic(s)}<b>${esc(s.name)}</b>${tTag(s)}<span class="sub">Seat ${esc(s.seat||'–')} · since ${tm(last(s.id).t)}</span></div>`).join(''):empty('No one is inside.');return}
+  if(tab==='students'){
+    $('list').innerHTML=act().length?`<div class="scroll"><table><tr><th>Student</th><th>Seat &amp; time</th><th>Status</th><th></th></tr>${act().map(s=>`<tr><td>${pic(s)}<b>${esc(s.name)}</b>${tTag(s)}<div class="sub">${esc(s.id)} · login: ${esc(s.uid||'–')} · ${esc(s.phone||'no phone')} · ${esc(s.email||'no email')}${role==='super'?' · by '+esc(adminName(s.by)):''}</div><div class="sub">${expText(s)}${s.ref?' · referred by '+esc(s.ref):''}</div></td><td>${esc(s.seat||'–')}<div class="sub">${esc(slot(s))}</div></td><td><span class="tag ${inside(s)?'ok':''}">${inside(s)?'Inside':'Out'}</span></td><td><button class="btn sm" data-seat="${esc(s.seat||'')}">Seat QR</button> <button class="btn alt sm" data-edit="${s.id}">Edit</button> <button class="btn alt sm" data-rst="${s.id}">Reset password</button> <button class="btn alt sm" data-left="${s.id}">${delId==='L'+s.id?'Tap to confirm':'Mark as left'}</button></td></tr>`).join('')}</table></div>`:empty('No students yet. Add the first one above.');
+    const gone=mine().filter(s=>s.left);
+    if(gone.length)$('list').insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:16px"><h2>Left the library</h2><p class="sub" style="margin:0">Their payments and attendance are kept. Delete for good only for an entry made by mistake: it removes their payments too.</p></div><div class="scroll"><table><tr><th>Student</th><th>Left on</th><th>Unpaid</th><th></th></tr>${gone.map(s=>{const due=billed(s,dayOf(s.left).slice(0,7))?dueM(s,dayOf(s.left).slice(0,7)):0;return`<tr><td><b>${esc(s.name)}</b><div class="sub">${esc(s.id)}</div></td><td>${fmtD(dayOf(s.left))}</td><td>${due?'₹'+due:'Nil'}</td><td><button class="btn sm" data-back="${s.id}">Bring back</button> <button class="btn alt sm" data-rc="${s.id}">Receipts</button> <button class="btn alt sm" data-del="${s.id}">${delId===s.id?'Tap to confirm':'Delete for good'}</button></td></tr>`}).join('')}</table></div>`);
+    labels($('list'));return}
+  if(tab==='log'){const rs=logRows(),eg=edges();$('ls').textContent=rs.length+' visits · '+new Set(rs.map(r=>r.sid)).size+' students';
+    $('list').innerHTML=rs.length?`<div class="scroll"><table><tr><th>Date</th><th>Student</th><th>Seat</th><th>Entry</th><th>Exit</th><th>Time spent</th></tr>${rs.map(r=>{const s=students.find(x=>x.id===r.sid);return`<tr><td>${fmtD(r.day)}</td><td>${pic(s)}<b>${esc(r.name)}</b>${tTag(s)}<div class="sub">${esc(r.sid)}${role==='super'?' · '+esc(adminName(s&&s.by)):''}</div></td><td>${esc((s&&s.seat)||'–')}</td><td>${r.inT?tm(r.inT):'–'}${r.off?' <span class="tag bad">Outside slot</span>':''}${lateTag(lateFor(eg,s,r.sid,r.day,r.inT))}</td><td>${r.outT?tm(r.outT):'–'}${autoTag(r.auto)}${earlyTag(earlyFor(eg,s,r.sid,r.day,r.outT,r.auto))}</td><td>${r.inT&&r.outT?dur(r.outT-r.inT):(r.inT?'<span class="tag ok">Still inside</span>':'–')}</td></tr>`}).join('')}</table></div>`:empty('No entries for this filter.');labels($('list'));return}
+  if(tab==='records'){
+    const eg=edges(),ids=new Set(mine().map(s=>s.id)),ls=logs.filter(l=>l.day===recDay&&ids.has(l.sid)).slice().reverse();
+    $('rs').textContent=new Set(ls.filter(l=>l.type==='in').map(l=>l.sid)).size+' students visited';
+    $('list').innerHTML=ls.length?`<div class="scroll"><table><tr><th>Time</th><th>Student</th><th>Action</th></tr>${ls.map(l=>`<tr><td>${tm(l.t)}</td><td>${pic(students.find(x=>x.id===l.sid))}<b>${esc(l.name)}</b>${tTag(students.find(x=>x.id===l.sid))} <span class="sub">${esc(l.sid)}</span></td><td><span class="tag ${l.type==='in'?'ok':''}">${l.type==='in'?'Entry':'Exit'}</span>${l.off?' <span class="tag bad">Outside slot</span>':''}${autoTag(l.auto)}${l.type==='in'?lateTag(lateFor(eg,students.find(x=>x.id===l.sid),l.sid,l.day,l.t)):earlyTag(earlyFor(eg,students.find(x=>x.id===l.sid),l.sid,l.day,l.t,l.auto))}</td></tr>`).join('')}</table></div>`:empty('No entries on this date.');
+    labels($('list'));return}
+  if(tab==='sheet'){const d=sheetData(shMo),cut=cutDay();
+    $('list').innerHTML=(cut&&cut.slice(0,7)>=shMo?`<p class="sub">Only the latest ${CAP} scans are loaded, so days up to ${fmtD(cut)} are left blank.</p>`:'')+(d.rows.length?`<div class="sheet"><table><tr><th>Student</th>${d.list.map(x=>'<th>'+(+x.slice(8))+'</th>').join('')}<th>P</th><th>A</th><th></th></tr>${d.rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b><div class="sub">${esc(r.s.id)} · Seat ${esc(r.s.seat||'–')}</div></td>${r.c.map(x=>'<td class="'+x+'">'+x+'</td>').join('')}<td class="P">${r.p}</td><td class="A">${r.a}</td><td><button class="btn alt sm" data-sheet="${esc(r.s.id)}">Download</button></td></tr>`).join('')}</table></div>`:empty('Add students first.'));return}
+  if(tab==='absent'){const rs=absentRows();$('as').textContent=rs.length+' student(s)';
+    $('list').innerHTML=rs.length?`<div class="scroll"><table><tr><th>Student</th><th>Seat &amp; time</th><th>Last visit</th><th>Days away</th><th>Follow up</th></tr>${rs.map(r=>`<tr><td>${pic(r.s)}<b>${esc(r.s.name)}</b>${tTag(r.s)}<div class="sub">${esc(r.s.id)} · ${esc(r.s.phone||'no phone')}</div></td><td>${esc(r.s.seat||'–')}<div class="sub">${esc(slot(r.s))}</div></td><td>${r.lv?fmtD(r.lv):(r.cut?'Before '+fmtD(r.cut):'Never came')}</td><td><span class="tag bad">${r.gap}${r.cut?'+':''} days</span></td><td>${r.s.phone?waBtn(r.s,'Hello '+r.s.name+', we have not seen you at Library World '+(r.lv?'since '+fmtD(r.lv):'recently')+'. Are you still using seat '+(r.s.seat||'')+'? Please let us know. Thank you.'):'–'}</td></tr>`).join('')}</table></div>`:empty('No one has been away that long.');labels($('list'));return}
+  if(tab==='map'){const all=seatList(),mineIds=new Set(mine().map(s=>s.id));let f=0,b=0,o=0;
+    const cells=all.map(x=>{const bs=booked(x),inn=bs.find(inside),open=openSlots(x),k=inn?'busy':bs.length?'booked':'free';k==='busy'?o++:k==='booked'?b++:f++;
+      return`<div class="seat ${k}"><b>${esc(x)}</b><span class="tag ${k==='free'?'ok':k==='busy'?'bad':''}">${k==='busy'?'Occupied':k==='booked'?'Booked':'Free'}</span>${bs.map(s=>`<div>${esc(slot(s))} · ${mineIds.has(s.id)?esc(s.name)+(s===inn?' (inside)':''):'Booked'}</div>`).join('')}<div class="sub">Open: ${open.length?open.join(', '):'none'}</div></div>`}).join('');
+    $('list').innerHTML=all.length?`<div class="panel"><h2>Seat map</h2><p class="sub" style="margin:0">${f} free · ${b} booked · ${o} occupied now · open slots shown between ${esc(rules.open)} and ${esc(rules.close)}${rules.seats?'':' · Set the total number of seats in Settings to see every free seat.'}</p></div><div class="seats">${cells}</div>`:empty('Set the total number of seats in Settings.');return}
+  if(tab==='wait'){const ws=waiting.filter(w=>role==='super'||w.by===adminUid);
+    $('list').innerHTML=ws.length?`<div class="scroll"><table><tr><th>Student</th><th>Preferred slot</th><th>Free seats</th><th></th></tr>${ws.map((w,i)=>{const fs=freeSeats(w.from,w.to);return`<tr class="${fs.length?'hl':''}"><td><b>${i+1}. ${esc(w.name)}</b><div class="sub">${esc(w.phone||'no phone')} · since ${fmtD(dayOf(w.joined))}${w.ref?' · referred by '+esc(w.ref):''}${w.note?' · '+esc(w.note):''}</div></td><td>${esc(slot(w))}</td><td>${fs.length?'<span class="tag ok">'+esc(fs.slice(0,5).join(', '))+(fs.length>5?' +'+(fs.length-5):'')+'</span>':'<span class="tag">None yet</span>'}</td><td>${fs.length?`<button class="btn sm" data-assign="${esc(w.id)}">Assign</button> `:''}${w.phone&&fs.length?waBtn(w,'Hello '+w.name+', a seat is now free at Library World for '+slot(w)+'. Please visit the library desk to book it. Thank you.')+' ':''}<button class="btn alt sm" data-delw="${esc(w.id)}">${delId===w.id?'Tap to confirm':'Remove'}</button></td></tr>`}).join('')}</table></div>`:empty('No one is waiting.');labels($('list'));return}
+  if(tab==='renew'){const rs=act().map(s=>({s,r:renewal(s)})).sort((a,b)=>a.r.k-b.r.k||a.r.e.localeCompare(b.r.e)),week=rs.filter(x=>x.r.k===1).length,gone=rs.filter(x=>x.r.k===0).length;
+    $('list').innerHTML=`<div class="panel"><h2>Renewals</h2><p class="sub" style="margin:0">${week} expiring in the next 7 days · ${gone} expired or unpaid. A paid month is valid to its last day. Change a date if a student follows a different cycle; a new payment resets it.</p></div>`+(rs.length?`<div class="scroll"><table><tr><th>Student</th><th>Expiry date</th><th>Status</th><th>Change date</th><th>Reminder</th></tr>${rs.map(({s,r})=>`<tr class="${r.k===1?'hl':''}"><td>${pic(s)}<b>${esc(s.name)}</b>${tTag(s)}<div class="sub">${esc(s.id)} · Seat ${esc(s.seat||'–')}</div></td><td>${r.e?fmtD(r.e):'–'}</td><td><span class="tag ${r.cls}">${r.txt}</span></td><td><input type="date" data-until="${esc(s.id)}" value="${esc(r.e)}" aria-label="Expiry date for ${esc(s.name)}" style="width:160px"></td><td>${s.phone&&r.k<2?waBtn(s,'Hello '+s.name+', your Library World '+(s.trial?'trial':'membership')+(r.e?(r.k===0?' expired on ':' is valid till ')+fmtD(r.e):' fee is pending')+'. Please renew at the library desk to keep your seat. Thank you.'):'–'}</td></tr>`).join('')}</table></div>`:empty('Add students first.'));labels($('list'));return}
+  if(tab==='refs'){const g={};mine().filter(s=>s.ref).forEach(s=>{const k=s.ref.trim().toLowerCase();(g[k]=g[k]||{n:s.ref,l:[]}).l.push(s)});const rs=Object.values(g).sort((a,b)=>b.l.length-a.l.length);
+    $('list').innerHTML=rs.length?`<div class="scroll"><table><tr><th>Brought by</th><th>Count</th><th>New students</th></tr>${rs.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${r.l.length}</td><td>${r.l.map(s=>esc(s.name)+' <span class="sub">'+fmtD(dayOf(s.joined||Date.now()))+'</span>').join('<br>')}</td></tr>`).join('')}</table></div>`:empty('No referrals noted yet.');labels($('list'));return}
+  if(tab==='due'){const mo=curMo(),dd=dayOf(Date.now()),left=new Date(+dd.slice(0,4),+dd.slice(5,7),0).getDate()-(+dd.slice(8,10)),rs=[];
+    act().forEach(s=>{
+      if(s.trial){const k=tleft(s);if(k<=1)rs.push({s,k:2,amt:0,tag:k>0?'<span class="tag">Trial ends in '+k+' d</span>':'<span class="tag bad">Trial ended</span>',msg:'Hello '+s.name+', your trial at Library World '+(k>0?'ends soon':'has ended')+'. To continue, please become a regular student at the library desk. Thank you.'});return}
+      const d=dueM(s,mo);
+      if(d>0)rs.push({s,k:0,amt:d,tag:'<span class="tag bad">₹'+d+' due</span>',msg:'Hello '+s.name+', a gentle reminder from Library World: your fee of ₹'+d+' for '+monthName(mo)+' is pending. Please pay at the library desk. Thank you.'});
+      else if(left<=5&&feeFor(s,addDay(monthEnd(mo),1).slice(0,7))>0)rs.push({s,k:1,amt:0,tag:'<span class="tag">Renews in '+(left+1)+' d</span>',msg:'Hello '+s.name+', your library fee of ₹'+feeFor(s,addDay(monthEnd(mo),1).slice(0,7))+' for next month is due from the 1st. Please pay at the library desk to keep your seat. Thank you.'})});
+    rs.sort((a,b)=>a.k-b.k||b.amt-a.amt);const tot=rs.reduce((a,r)=>a+r.amt,0);
+    $('list').innerHTML=`<div class="panel"><h2>Fee reminders</h2><p class="sub" style="margin:0">${rs.length} to remind · ₹${tot} due for ${monthName(mo)}${left<=5?' · month ends in '+(left+1)+' day(s)':''}</p></div>`+(rs.length?`<div class="scroll"><table><tr><th>Student</th><th>Phone</th><th>Status</th><th>Reminder</th></tr>${rs.map(r=>`<tr><td>${pic(r.s)}<b>${esc(r.s.name)}</b><div class="sub">${esc(r.s.id)}</div></td><td>${esc(r.s.phone||'–')}</td><td>${r.tag}</td><td>${waBtn(r.s,r.msg)}</td></tr>`).join('')}</table></div>`:empty('No reminders needed right now.'));labels($('list'));return}
+  if(tab==='rep'){const rd=reportData(),c0=rd[0]||{col:0,due:0,mo:curMo()};
+    $('list').innerHTML=`<div class="panel"><h2>Collection report</h2><p class="sub" style="margin:0">${monthName(c0.mo)}: ₹${c0.col} collected · ₹${c0.due} due. Expected and due use each student's current monthly fee.</p></div><div class="scroll"><table><tr><th>Month</th><th>Expected</th><th>Cash</th><th>UPI</th><th>Card</th><th>Collected</th><th>Due</th></tr>${rd.map(r=>`<tr><td><b>${monthName(r.mo)}</b></td><td>₹${r.exp}</td><td>₹${r.Cash}</td><td>₹${r.UPI}</td><td>₹${r.Card}</td><td><b>₹${r.col}</b></td><td><span class="tag ${r.due>0?'bad':'ok'}">${r.due>0?'₹'+r.due:'Nil'}</span></td></tr>`).join('')}</table></div>`;labels($('list'));return}
+  if(tab==='fees'){
+    const mo=dayOf(Date.now()).slice(0,7);
+    $('list').innerHTML=act().length?`<div class="scroll"><table><tr><th>Student</th><th>Days (month / total)</th><th>Paid this month</th><th>Balance</th><th>Add payment</th></tr>${act().map(s=>{const b=dueM(s,mo);if(s.trial)return`<tr><td>${pic(s)}<b>${esc(s.name)}</b>${tTag(s)}<div class="sub">${esc(s.id)}</div></td><td>${days(s.id,mo)} / ${days(s.id)}</td><td colspan="3"><div class="row" style="flex-wrap:nowrap"><input type="number" min="1" id="f-${s.id}" placeholder="Monthly fee ₹" aria-label="Monthly fee for ${esc(s.name)}" style="width:130px"><button class="btn sm" data-reg="${s.id}">Make regular</button></div></td></tr>`;return`<tr><td>${pic(s)}<b>${esc(s.name)}</b><div class="sub">${esc(s.id)}</div></td><td>${days(s.id,mo)} / ${days(s.id)}</td><td>₹${paidM(s,mo)} of ₹${feeFor(s,mo)}${credit(s,mo)?'<div class="sub">₹'+credit(s,mo)+' referral discount</div>':''}</td><td><span class="tag ${b>0?'bad':'ok'}">${b>0?'₹'+b+' due':'Paid'}</span></td><td><div class="row" style="flex-wrap:nowrap"><select id="m-${s.id}" aria-label="Payment mode for ${esc(s.name)}" style="width:86px">${MODES.map(x=>'<option>'+x+'</option>').join('')}</select><input type="number" min="1" id="p-${s.id}" placeholder="₹" aria-label="Payment for ${esc(s.name)}" style="width:90px"><button class="btn sm" data-pay="${s.id}">Add</button><button class="btn alt sm" data-rc="${s.id}">Receipts</button></div></td></tr>`}).join('')}</table></div>`:empty('Add students first.');
+    labels($('list'))}
+}
+function showSeat(x){
+  const c=$('card');if(!c||!x)return;
+  c.innerHTML=`<div class="panel card"><div id="qr"></div><div><h2>Seat ${esc(x)}</h2><p class="sub" style="margin:0 0 6px">One QR for this seat. Stick it on the seat. A scan marks the student whose time slot is running.</p><div class="sub">${here().filter(s=>(s.seat||'').trim().toLowerCase()===x.toLowerCase()).sort((p,q)=>mins(p.from||'0:0')-mins(q.from||'0:0')).map(s=>esc(slot(s))+' · '+esc(s.name)).join('<br>')||'No one is booked on this seat yet.'}</div></div></div>`;
+  try{new QRCode($('qr'),{text:'SEAT:'+x,width:170,height:170,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').textContent='QR failed to load'}
+  c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function showCard(id){
+  const s=students.find(x=>x.id===id);const c=$('card');if(!s||!c)return;
+  c.innerHTML=`<div class="panel card"><div id="qr"></div><div><h2>${pic(s,'big')}${esc(s.name)}</h2><div class="sub">ID ${esc(s.id)} · Seat ${esc(s.seat||'–')}</div><p class="sub" style="margin:8px 0 0">Share this QR with the student. Screenshot it, or use Export → PDF to print.</p></div></div>`;
+  try{new QRCode($('qr'),{text:'LIB:'+s.id,width:170,height:170,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').textContent='QR failed to load'}
+  c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function res(kind,title,msg){lastMsg={kind,title,msg};const r=$('res');if(!r)return;r.className=kind;r.style.display='block';r.innerHTML=`<b>${esc(title)}</b><span class="sub">${esc(msg)}</span>`}
+async function markSeat(x){
+  await autoExit();
+  const c=here().filter(s=>(s.seat||'').trim().toLowerCase()===x.toLowerCase());
+  if(!c.length)return res('err','Unknown seat','No student is booked on seat '+x+'.');
+  if(c.length>1){hold=Date.now()+60000;
+    const r=$('res');if(!r)return;
+    const rows=c.slice().sort((p,q)=>mins(p.from||'0:0')-mins(q.from||'0:0')).map(s=>`<button class="btn alt" style="display:block;width:100%;text-align:left;margin-top:8px" data-pick="${esc(s.id)}"><b>${esc(s.name)}</b> <span class="sub">${esc(slot(s))} · ${inside(s)?'Inside (tap for exit)':'Tap for entry'}</span></button>`).join('');
+    lastMsg=null;r.className='';r.style.display='block';
+    r.innerHTML=`<b>Seat ${esc(x)}: select your name</b><span class="sub">More than one student is booked on this seat.</span>${rows}`;
+    return}
+  const a=c.filter(s=>inSlot(s,Date.now()));
+  if(a.length){const today=dayOf(Date.now());
+    const p=a.find(inside)||a.find(s=>!logs.some(l=>l.sid===s.id&&l.day===today&&l.type==='in'))||a.slice().sort((x,y)=>mins(y.from||'0:0')-mins(x.from||'0:0'))[0];
+    return mark(p.id)}
+  const inn=c.find(inside);if(inn)return mark(inn.id);
+  res('err','No booking now','Seat '+x+' is booked for '+c.map(s=>s.name+' '+slot(s)).join(', ')+'.')
+}
+async function mark(sid){
+  if(/^SEAT:/i.test(String(sid).trim()))return markSeat(String(sid).trim().slice(5).trim());
+  sid=String(sid).trim().replace(/^LIB:/i,'').toUpperCase();
+  const s=students.find(x=>x.id===sid);
+  if(!s)return res('err','Unknown ID','No student found for '+sid+'. Check the ID with the admin.');
+  await autoExit();
+  if(s.left)return res('err','Membership ended',s.name+' is marked as left. Ask the admin.');
+  if(s.trial&&tleft(s)<=0&&!inside(s))return res('err','Trial ended',s.name+'’s trial is over. Ask the admin to make you a regular student.');
+  const l=last(sid);
+  if(l&&Date.now()-l.t<8000)return res('err','Already scanned',s.name+' was just marked. Wait a few seconds.');
+  const type=l&&l.type==='in'?'out':'in',t=Date.now(),e={sid,name:s.name,type,t,day:dayOf(t),off:type==='in'&&!inSlot(s,t)};
+  try{await db.collection('logs').add(e)}catch(x){return res('err','Could not save','This device is not allowed to save records. Open the page from the library desk account.')}
+  if(!logs.some(x=>x.sid===e.sid&&x.t===e.t))logs.unshift(e);fill();
+  const late=type==='in'&&!logs.some(x=>x.sid===sid&&x.type==='in'&&x.day===e.day&&x.t<t)?lateMin(s,t):0,early=type==='out'?earlyMin(s,t):0;
+  res(type,(type==='in'?'Entry marked: ':'Exit marked: ')+s.name,tm(t)+(type==='out'&&l?' · stayed '+dur(t-l.t):'')+' · Seat '+(s.seat||'–')+(e.off?' · outside your time slot':'')+(late?' · late by '+dur(late*6e4):'')+(early?' · '+dur(early*6e4)+' before slot ends':''));
+}
+async function startCam(){
+  if(typeof jsQR==='undefined')return res('err','Scanner not loaded','Ask the admin to mark you.');
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){return res('err','Camera blocked','Allow camera access in your browser, or ask the admin to mark you.')}
+  const v=$('v');v.srcObject=stream;v.style.display='block';await v.play();scanning=true;$('cam').textContent='Stop camera';
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const loop=()=>{if(!scanning)return;
+    if(v.videoWidth&&Date.now()>hold){const w=420,h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+      const c=jsQR(cx.getImageData(0,0,w,h).data,w,h);if(c&&/^SEAT:/i.test(c.data)){hold=Date.now()+3500;mark(c.data)}}
+    setTimeout(loop,180)};loop();
+}
+function stopCam(){scanning=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const c=$('cam');if(c)c.textContent='Start camera';const v=$('v');if(v)v.style.display='none'}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.pick){hold=Date.now()+3500;await mark(t.dataset.pick);return}
+  if(t.dataset.tab==='out'){adminOn=false;role=null;adminUid='';tab='scan';shell();return}
+  if(t.dataset.tab){tab=t.dataset.tab;pendingWait=null;delId=null;shell();return}
+  if(t.dataset.go){tab=t.dataset.go;pendingWait=null;delId=null;shell();return}
+  if(t.id==='lang'){setLang(lang==='hi'?'en':'hi');return}
+  if(t.dataset.edit){editCard(t.dataset.edit);return}
+  if(t.dataset.rst){resetCard(t.dataset.rst);return}
+  if(t.dataset.close){$('card').innerHTML='';return}
+  if(t.dataset.left){const id=t.dataset.left;if(delId!=='L'+id){delId='L'+id;fill();return}delId=null;try{await patchStudent(id,{left:Date.now()});$('card').innerHTML=''}catch(x){}fill();return}
+  if(t.dataset.back){const s=students.find(x=>x.id===t.dataset.back);if(!s)return;
+    const clash=s.from&&here().find(o=>seatKey(o.seat)===seatKey(s.seat)&&o.from&&mins(o.from)<mins(s.to)&&mins(s.from)<mins(o.to));
+    try{await patchStudent(s.id,{left:0,away:(s.away||[]).concat([[dayOf(s.left).slice(0,7),curMo()]])})}catch(x){return}fill();editCard(s.id);
+    if(clash)$('emsg').textContent='Seat '+s.seat+' is now booked at this time. Choose another seat or time and save.';return}
+  if(t.dataset.deln){const id=t.dataset.deln;if(delId!==id){delId=id;fill();return}delId=null;try{await db.doc('notices/'+id).delete();notices=notices.filter(n=>n.id!==id)}catch(x){}fill();return}
+  if(t.dataset.delh){const d=t.dataset.delh;if(delId!==d){delId=d;fill();return}delId=null;try{await db.doc('holidays/'+d).delete();holidays=holidays.filter(x=>x.d!==d)}catch(x){}fill();return}
+  if(t.id==='cdl'){await saveFile('library-report-'+repDay+'.txt',reportText(dayReport(repDay)),$('cdm'));return}
+  if(t.id==='bk'){const n=$('bkm'),b=backupData();await saveFile('library-backup-'+dayOf(Date.now())+'.json',JSON.stringify(b),n);if(n.dataset.ok){try{localStorage.setItem('lw-backup',String(b.made))}catch(x){}remind()}return}
+  if(t.id==='rgo'){const m=$('rmsg'),f=$('rf').files[0];if(!f){m.textContent='Choose a backup file first.';return}
+    if(!restoreData){try{restoreData=readBackup(await f.text())}catch(x){m.textContent='This is not a Library World backup file.';return}
+      m.textContent='Backup from '+fmtD(dayOf(restoreData.made))+' with '+Object.keys(restoreData.data.students).length+' students. Tap Restore again to confirm.';return}
+    try{await doRestore(restoreData.data);m.textContent='Restored.';restoreData=null}catch(x){m.textContent='Could not restore. This device may be out of storage space or not allowed to save.'}return}
+  if(t.dataset.delw){const id=t.dataset.delw;if(delId!==id){delId=id;fill();return}delId=null;try{await db.doc('waiting/'+id).delete()}catch(x){}fill();return}
+  if(t.dataset.assign){const w=waiting.find(x=>x.id===t.dataset.assign);if(!w)return;tab='students';shell();pendingWait=w.id;const f=$('fs');
+    f.elements.namedItem('name').value=w.name;f.phone.value=w.phone||'';f.from.value=w.from;f.to.value=w.to;f.seat.value=freeSeats(w.from,w.to)[0]||'';f.ref.value=w.ref||'';f.uid.focus();return}
+  if(t.dataset.act==='logout'){me=null;shell();return}
+  if(t.dataset.seat){showSeat(t.dataset.seat);return}
+  if(t.dataset.deladm){const u=t.dataset.deladm;if(delAdm!==u){delAdm=u;fill();return}try{await db.doc('admins/'+u).delete();admins=admins.filter(a=>a.uid!==u)}catch(x){}delAdm=null;fill();return}
+  if(t.id==='dl'){const rs=logRows(),dm=$('dm');if(!rs.length){dm.textContent='Nothing to download for this filter.';return}
+    await saveFile('library-attendance-'+dayOf(Date.now())+'.csv',logCsv(rs),dm);return}
+  if(t.id==='sdl'){await saveFile('library-sheet-'+shMo+'.csv',sheetCsv(shMo),$('sdm'));return}
+  if(t.dataset.sheet){await saveFile('library-sheet-'+shMo+'-'+t.dataset.sheet+'.csv',sheetCsv(shMo,t.dataset.sheet),$('sdm'));return}
+  if(t.dataset.rc){showRc(t.dataset.rc);return}
+  if(t.dataset.dlr||t.dataset.shr){const[sid,k]=(t.dataset.dlr||t.dataset.shr).split('|'),s=students.find(x=>x.id===sid),i=+k,m=$('rm');if(!s||!s.payments||!s.payments[i])return;
+    const blob=await rcBlob(s,i),name='receipt-'+rno(s,i)+'.png';
+    if(t.dataset.shr){try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Payment receipt'});return}}catch(x){if(x&&x.name==='AbortError')return}}
+    await saveFile(name,blob,m);return}
+  if(t.id==='rdl'){const rd=reportData(),csv='\uFEFF'+[['Month','Expected','Cash','UPI','Card','Collected','Due'].map(cc).join(',')].concat(rd.map(r=>[r.mo,r.exp,r.Cash,r.UPI,r.Card,r.col,r.due].map(cc).join(','))).join('\r\n');await saveFile('library-collection-'+dayOf(Date.now())+'.csv',csv,$('rdm'));return}
+  if(t.id==='cam'){scanning?stopCam():startCam();return}
+  if(t.id==='mgo'){if(!adminOn)return;const i=$('mid');if(i.value.trim())markSeat(i.value.trim());i.value='';return}
+  if(t.dataset.card){cardId=t.dataset.card;showCard(cardId);return}
+  if(t.dataset.del){if(delId!==t.dataset.del){delId=t.dataset.del;fill();return}
+    try{await db.doc('students/'+delId).delete()}catch(x){}delId=null;$('card').innerHTML='';return}
+  if(t.dataset.reg){const id=t.dataset.reg,i=$('f-'+id),fee=Math.max(0,Math.round(+i.value));if(!(fee>0)){i.focus();return}try{await db.doc('students/'+id).update({trial:false,fee,since:Date.now(),until:''})}catch(x){return}const st=students.find(x=>x.id===id);if(st){st.trial=false;st.fee=fee;st.until=''}fill();return}
+  if(t.dataset.pay){const id=t.dataset.pay,i=$('p-'+id),amt=Math.round(+i.value);if(!(amt>0))return;
+    const s=students.find(x=>x.id===id),md=$('m-'+id),np={amt,t:Date.now(),mode:md&&MODES.includes(md.value)?md.value:'Cash'};try{await db.doc('students/'+id).update({payments:(s.payments||[]).concat([np]),until:''})}catch(x){return}await referralCredit(s);await new Promise(r=>setTimeout(r,200));showRc(id)}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();if(e.target.id==='fq'){showSeat(new FormData(e.target).get('seat').trim());return}if(e.target.id==='fr'){const v=new FormData(e.target),d={off:rules.off??'',discount:Math.max(0,Math.round(+v.get('discount'))||0),seats:Math.min(500,Math.max(0,Math.round(+v.get('seats'))||0)),open:v.get('open'),close:v.get('close'),grace:Math.max(0,Math.round(+v.get('grace'))||0)};
+    try{await db.doc('settings/rules').set(d);rules=d;writeDenied=false;$('msg').textContent='Saved.';autoExit()}catch(x){$('msg').textContent='Could not save. Your account needs edit access.'}return}
+  if(e.target.id==='fw'){const form=e.target,v=Object.fromEntries(new FormData(form));if(!(mins(v.to)>mins(v.from))){$('msg').textContent='End time must be after start time.';return}
+    const id='W'+Date.now(),w={id,name:v.name.trim(),phone:v.phone.trim(),from:v.from,to:v.to,ref:v.ref.trim(),note:v.note.trim(),by:role==='super'?'super':adminUid,joined:Date.now()};
+    try{await db.doc('waiting/'+id).set(w);if(!waiting.some(x=>x.id===id))waiting.push(w);form.reset();$('msg').textContent='Added to the waiting list.';fill()}catch(x){$('msg').textContent='Could not save. Your account needs edit access.'}return}
+  if(e.target.id==='fref'){const v=Object.fromEntries(new FormData(e.target));try{await db.doc('students/'+v.sid).update({ref:v.ref.trim()});const s=students.find(x=>x.id===v.sid);if(s)s.ref=v.ref.trim();e.target.reset();$('msg').textContent='Saved.';fill()}catch(x){$('msg').textContent='Could not save. Your account needs edit access.'}return}
+  if(e.target.id==='fhd'){const form=e.target,v=Object.fromEntries(new FormData(form)),to=v.to||v.from,name=v.name.trim();if(to<v.from){$('msg').textContent='The "To" date is before the "From" date.';return}
+    const ds=[];for(let d=v.from;d<=to&&ds.length<=60;d=addDay(d,1))ds.push(d);if(ds.length>60){$('msg').textContent='Add at most 60 days at a time.';return}
+    try{for(const d of ds){const x={d,name,joined:Date.now()};await db.doc('holidays/'+d).set(x);holidays=holidays.filter(y=>y.d!==d).concat([x])}form.reset();$('msg').textContent=ds.length+' day(s) added.';fill()}catch(x){$('msg').textContent='Could not save. Your account needs edit access.'}return}
+  if(e.target.id!=='fs')return;
+  const f=Object.fromEntries(new FormData(e.target));
+  const n=students.reduce((m,s)=>Math.max(m,parseInt(s.id.replace(/\D/g,''))||0),0)+1,id='LIB-'+String(n).padStart(3,'0');
+  const msg=m=>$('list').insertAdjacentHTML('beforebegin','<div class="panel sub">'+esc(m)+'</div>');
+  const uid=f.uid.trim().toLowerCase(),seat=f.seat.trim(),a=mins(f.from),b=mins(f.to);
+  if(students.some(s=>s.uid===uid))return msg('That user ID is already taken.');
+  if(!(b>a))return msg('End time must be after start time.');
+  if(here().some(s=>(s.seat||'').toLowerCase()===seat.toLowerCase()&&s.from&&mins(s.from)<b&&a<mins(s.to)))return msg('Seat '+seat+' is already booked at '+here().filter(s=>(s.seat||'').trim().toLowerCase()===seat.toLowerCase()&&s.from).map(s=>slot(s)).join(', ')+'. Choose a time outside these.');
+  const salt=rnd(),hash=await sha(salt+f.pw),photo=await shrink(f.photo),d={id,photo,name:f.name.trim(),phone:(f.phone||'').trim(),email:(f.email||'').trim(),seat,from:f.from,to:f.to,uid,by:role==='super'?'super':adminUid,salt,hash,fee:f.kind==='trial'?0:Math.max(0,+f.fee||0),trial:f.kind==='trial',trialDays:Math.max(1,Math.round(+f.tdays)||3),payments:[],ref:(f.ref||'').trim(),joined:Date.now()};
+  try{await db.doc('students/'+id).set(d);e.target.reset();cardId=id;if(!students.some(s=>s.id===id))students.push(d);if(pendingWait){try{await db.doc('waiting/'+pendingWait).delete()}catch(x){}pendingWait=null}showSeat(seat);fill()}
+  catch(x){alert&&0;$('list').insertAdjacentHTML('beforebegin','<div class="panel sub">Could not save. Your account may not have edit access.</div>')}
+});
+document.addEventListener('submit',async e=>{
+  const id=e.target.id;if(id!=='fl'&&id!=='fa'&&id!=='fc')return;e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target)),uid=f.uid.trim().toLowerCase(),m=$('msg');
+  if(id==='fl'){const s=students.find(x=>x.uid===uid);
+    if(!s||await sha(s.salt+f.pw)!==s.hash){m.textContent='User ID or password is wrong.';return}
+    if(s.left){m.textContent='Your membership has ended. Please ask at the library desk.';return}
+    me={id:s.id};shell();return}
+  if(id==='fc'){if(role!=='super')return;
+    if(!/^[a-z0-9_-]{3,}$/.test(uid))return void(m.textContent='Use at least 3 letters, numbers, - or _ for the admin ID.');
+    if(admins.some(a=>a.uid===uid)||(adm&&adm.uid===uid))return void(m.textContent='That admin ID is already taken.');
+    const salt=rnd(),d={uid,name:f.name.trim(),email:(f.email||'').trim(),salt,hash:await sha(salt+f.pw),joined:Date.now()};
+    try{await db.doc('admins/'+uid).set(d);admins.push(d);e.target.reset();m.textContent='Admin created. Share the ID and password with them.';fill()}catch(x){m.textContent='Could not save. Your account needs edit access.'}return}
+  if(adm){
+    if(uid===adm.uid&&await sha(adm.salt+f.pw)===adm.hash){role='super';adminUid='super';adminOn=true;tab='all';shell();return}
+    const a=admins.find(x=>x.uid===uid);
+    if(a&&await sha(a.salt+f.pw)===a.hash){role='admin';adminUid=a.uid;adminOn=true;tab='students';shell();return}
+    m.textContent='Admin ID or password is wrong.';return}
+  if(!isAdmin)return;
+  const salt=rnd(),d={uid,salt,hash:await sha(salt+f.pw)};
+  try{await db.doc('settings/super').set(d);adm=d;role='super';adminUid='super';adminOn=true;tab='all';shell()}catch(x){m.textContent='Could not save the super admin account.'}
+});
+document.addEventListener('submit',async e=>{
+  const form=e.target;if(form.id!=='fn'&&form.id!=='fpw')return;e.preventDefault();const f=Object.fromEntries(new FormData(form));
+  if(form.id==='fn'){const text=f.text.trim();if(!text||!adminOn)return;const id='N'+Date.now(),n={id,text,by:adminUid,name:role==='super'?'Library':adminName(adminUid),joined:Date.now()};
+    try{await db.doc('notices/'+id).set(n);if(!notices.some(x=>x.id===id))notices.push(n);form.reset();$('msg').textContent='Notice posted.';fill()}catch(x){$('msg').textContent='Could not save. Your account needs edit access.'}return}
+  const m=$('pmsg'),student=tab==='me'&&me,who=student?students.find(x=>x.id===me.id):role==='super'?adm:admins.find(a=>a.uid===adminUid);
+  if(!who)return;
+  if(await sha(who.salt+f.old)!==who.hash){m.textContent='Current password is wrong.';return}
+  if(f.pw!==f.pw2){m.textContent='The two new passwords do not match.';return}
+  const salt=rnd(),hash=await sha(salt+f.pw);
+  try{await db.doc(student?'students/'+who.id:role==='super'?'settings/super':'admins/'+who.uid).update({salt,hash});who.salt=salt;who.hash=hash;form.reset();m.textContent='Password changed. Use the new one next time.'}catch(x){m.textContent='Could not save the new password on this device.'}
+});
+document.addEventListener('submit',async e=>{
+  const form=e.target;if(form.id!=='fem')return;e.preventDefault();
+  const m=$('emsg2'),w=whoNow(),email=String(new FormData(form).get('email')||'').trim();if(!w)return;
+  const student=tab==='me'&&me;
+  try{await db.doc(student?'students/'+w.id:role==='super'?'settings/super':'admins/'+w.uid).update({email});w.email=email;m.textContent=email?'Email saved.':'Email removed.'}catch(x){m.textContent='Could not save the email on this device.'}
+});
+document.addEventListener('submit',async e=>{
+  const form=e.target;if(form.id!=='fe'&&form.id!=='frp')return;e.preventDefault();if(!adminOn)return;
+  const s=mine().find(x=>x.id===form.dataset.id),f=Object.fromEntries(new FormData(form)),m=$('emsg');if(!s)return;
+  if(form.id==='frp'){const salt=rnd(),hash=await sha(salt+f.pw);try{await patchStudent(s.id,{salt,hash});form.reset();m.textContent='Password changed. Tell the student the new password.'}catch(x){m.textContent='Could not save.'}return}
+  const seat=f.seat.trim(),a=mins(f.from),b=mins(f.to);
+  if(!(b>a)){m.textContent='End time must be after start time.';return}
+  const clash=here().find(o=>o.id!==s.id&&seatKey(o.seat)===seatKey(seat)&&o.from&&mins(o.from)<b&&a<mins(o.to));
+  if(clash){m.textContent='Seat '+seat+' is already booked at '+slot(clash)+'. Choose a time outside this.';return}
+  const d={name:f.name.trim(),phone:f.phone.trim(),email:(f.email||'').trim(),seat,from:f.from,to:f.to,ref:f.ref.trim()};
+  if(!s.trial){const fee=Math.max(0,+f.fee||0);if(fee!==(s.fee||0)){const prev=addDay(curMo()+'-01',-1).slice(0,7),log=s.feeLog||[];d.fee=fee;d.feeLog=log.some(x=>x.until>=prev)?log:log.concat([{until:prev,fee:s.fee||0}])}}
+  const photo=await shrink(f.photo);if(photo)d.photo=photo;
+  try{await patchStudent(s.id,d);$('card').innerHTML='';fill()}catch(x){m.textContent='Could not save.'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mid'){$('mgo')?.click()}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='lf')logFrom=e.target.value;else if(i==='lt')logTo=e.target.value;else if(i==='lq')logQ=e.target.value;else return;fill()});
+document.addEventListener('change',async e=>{const id=e.target.dataset.until;if(!id)return;const until=e.target.value;try{await db.doc('students/'+id).update({until});const s=students.find(x=>x.id===id);if(s)s.until=until;fill()}catch(x){}});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='rf'){restoreData=null;return}
+  if(i==='wo'){const d={...rules,off:v};db.doc('settings/rules').set(d).then(()=>{rules=d;fill()}).catch(()=>{});return}
+  if(i==='cd'){repDay=v||dayOf(Date.now());fill();return}
+  if(i==='rd')recDay=v;else if(i==='sm')shMo=v||curMo();else if(i==='ab')absDays=Math.max(1,Math.round(+v)||3);else return;fill()});
+document.addEventListener('change',async e=>{if(e.target.id!=='myph'||!me)return;const s=students.find(x=>x.id===me.id),p=await shrink(e.target.files[0]);if(!s||!p)return;try{await db.doc('students/'+s.id).update({photo:p});s.photo=p;fill()}catch(x){}});
+
+function localDb(){
+  const store={},subs={students:[],logs:[],settings:[],admins:[],waiting:[],notices:[],holidays:[]};
+  for(const k of ['students','logs','settings','admins','waiting','notices','holidays']){try{store[k]=JSON.parse(localStorage.getItem('stacks-'+k))||{}}catch(e){store[k]={}}}
+  const emit=k=>{const rows=Object.entries(store[k]).map(([id,d])=>({id,data:()=>d}));rows.sort((a,b)=>k==='logs'?b.data().t-a.data().t:(a.data().joined||0)-(b.data().joined||0));subs[k].forEach(f=>f({docs:rows}))};
+  const put=k=>{try{localStorage.setItem('stacks-'+k,JSON.stringify(store[k]))}catch(e){}emit(k)};
+  return{collection:k=>({orderBy(){return this},limit(){return this},onSnapshot(f){subs[k].push(f);emit(k)},add:async d=>{store[k]['l'+Date.now()+Math.random()]=d;put(k)}}),
+    doc:p=>{const[k,id]=p.split('/');return{onSnapshot(f){const w=()=>f({exists:!!store[k][id],data:()=>store[k][id]});subs[k].push(w);w()},set:async d=>{store[k][id]=d;put(k)},update:async d=>{store[k][id]={...store[k][id],...d};put(k)},delete:async()=>{delete store[k][id];put(k)}}}}
+}
+// Hindi: translates fixed screen text only; names, notices, files and messages sent stay as written
+const HI={
+'Library entry & exit':'पुस्तकालय प्रवेश और निकास','Works without sign-in · records stay on this device':'बिना साइन-इन चलता है · रिकॉर्ड इसी डिवाइस पर रहते हैं',
+'Scan':'स्कैन','My page':'मेरा पेज','Student login':'छात्र लॉगिन','Admin login':'एडमिन लॉगिन','Log out':'लॉग आउट','Log in':'लॉग इन',
+'Students':'छात्र','Attendance':'हाज़िरी','Money':'पैसे','Settings':'सेटिंग्स','Seat map':'सीट नक्शा','Waiting list':'प्रतीक्षा सूची','Renewals':'नवीनीकरण','Referrals':'रेफ़रल','Seat QR':'सीट QR',
+'Daily records':'दैनिक रिकॉर्ड','Attendance log':'हाज़िरी लॉग','Monthly sheet':'मासिक शीट','Absent':'अनुपस्थित','Closing report':'दिन की रिपोर्ट','Holidays':'छुट्टियाँ',
+'Fees & days':'फ़ीस और दिन','Fee reminders':'फ़ीस रिमाइंडर','Collection report':'वसूली रिपोर्ट','Notices':'सूचनाएँ','My password':'मेरा पासवर्ड','Backup':'बैकअप','Admins':'एडमिन','All data':'सारा डेटा','Admin':'एडमिन',
+'Scan your QR':'अपना QR स्कैन करें','Scan the QR on your seat with the camera. First scan marks entry, next scan marks exit.':'कैमरे से अपनी सीट का QR स्कैन करें। पहली बार स्कैन से प्रवेश, अगली बार से निकास दर्ज होता है।',
+'Start camera':'कैमरा चालू करें','Stop camera':'कैमरा बंद करें','Inside now':'अभी अंदर','Names and photos are shown only after login.':'नाम और फ़ोटो लॉगिन के बाद ही दिखते हैं।','No one is inside.':'अभी कोई अंदर नहीं है।',
+'QR not working? Ask the admin to mark you.':'QR काम नहीं कर रहा? एडमिन से हाज़िरी लगवाएँ।','Mark':'दर्ज करें','Seat number':'सीट नंबर',
+'User ID':'यूज़र ID','Password':'पासवर्ड','Admin ID':'एडमिन ID','Create super admin account':'सुपर एडमिन खाता बनाएँ','Create super admin':'सुपर एडमिन बनाएँ','Choose an ID and a password of at least 6 characters.':'एक ID और कम से कम 6 अक्षर का पासवर्ड चुनें।',
+'User ID or password is wrong.':'यूज़र ID या पासवर्ड गलत है।','Admin ID or password is wrong.':'एडमिन ID या पासवर्ड गलत है।','Your membership has ended. Please ask at the library desk.':'आपकी सदस्यता समाप्त हो गई है। पुस्तकालय डेस्क पर पूछें।',
+'Change password':'पासवर्ड बदलें','Current password':'मौजूदा पासवर्ड','New password':'नया पासवर्ड','Type new password again':'नया पासवर्ड दोबारा लिखें','Current password is wrong.':'मौजूदा पासवर्ड गलत है।','The two new passwords do not match.':'दोनों नए पासवर्ड मेल नहीं खाते।','Password changed. Use the new one next time.':'पासवर्ड बदल गया। अगली बार नया पासवर्ड डालें।',
+'Change my photo':'मेरी फ़ोटो बदलें','Mark your first entry to start counting.':'गिनती शुरू करने के लिए पहली बार प्रवेश दर्ज करें।',
+'To mark entry, scan the QR on your seat from the Scan page.':'प्रवेश दर्ज करने के लिए स्कैन पेज से अपनी सीट का QR स्कैन करें।','To mark exit, scan the QR on your seat from the Scan page.':'निकास दर्ज करने के लिए स्कैन पेज से अपनी सीट का QR स्कैन करें।',
+'Add student':'छात्र जोड़ें','Name':'नाम','Phone':'फ़ोन','Seat no.':'सीट नं.','From':'से','To':'तक','Photo (optional)':'फ़ोटो (वैकल्पिक)','New photo (optional)':'नई फ़ोटो (वैकल्पिक)','Student type':'छात्र का प्रकार','Regular':'नियमित','Trial':'ट्रायल','Trial days':'ट्रायल के दिन','Monthly fee (₹, regular only)':'मासिक फ़ीस (₹, केवल नियमित)','Monthly fee (₹)':'मासिक फ़ीस (₹)','Student user ID':'छात्र यूज़र ID','Referred by (optional)':'किसने भेजा (वैकल्पिक)',
+'One seat has one QR. Several students can share a seat if their time slots do not overlap.':'हर सीट का एक QR है। समय न टकराए तो कई छात्र एक सीट इस्तेमाल कर सकते हैं।',
+'Student':'छात्र','Seat & time':'सीट और समय','Status':'स्थिति','Inside':'अंदर','Out':'बाहर','Edit':'बदलें','Reset password':'पासवर्ड रीसेट','Mark as left':'छोड़ चुका','Tap to confirm':'पक्का करने को दबाएँ','Remove':'हटाएँ','Save changes':'बदलाव सहेजें','Save password':'पासवर्ड सहेजें','Cancel':'रद्द करें','Save':'सहेजें','Add':'जोड़ें',
+'Left the library':'पुस्तकालय छोड़ चुके','Left on':'छोड़ने की तारीख','Unpaid':'बकाया','Nil':'कुछ नहीं','Bring back':'वापस लाएँ','Receipts':'रसीदें','Delete for good':'हमेशा के लिए मिटाएँ',
+'Their payments and attendance are kept. Delete for good only for an entry made by mistake: it removes their payments too.':'इनके भुगतान और हाज़िरी सुरक्षित हैं। केवल गलती से बनी प्रविष्टि ही मिटाएँ: मिटाने पर भुगतान भी हट जाते हैं।',
+'A new fee applies from this month. Earlier months keep the old fee.':'नई फ़ीस इस महीने से लागू होगी। पिछले महीनों पर पुरानी फ़ीस रहेगी।','Password changed. Tell the student the new password.':'पासवर्ड बदल गया। छात्र को नया पासवर्ड बताएँ।',
+'Date':'तारीख','Time':'समय','Action':'क्रिया','Entry':'प्रवेश','Exit':'निकास','Seat':'सीट','Time spent':'बिताया समय','From date':'इस तारीख से','To date':'इस तारीख तक','Student name or ID':'छात्र का नाम या ID','Search':'खोजें','Download CSV':'CSV डाउनलोड','Still inside':'अभी अंदर','Auto exit':'स्वतः निकास','Outside slot':'समय से बाहर',
+'Month':'महीना','Download full sheet':'पूरी शीट डाउनलोड','Download':'डाउनलोड','Not seen for at least (days)':'कम से कम इतने दिन से नहीं आए','Last visit':'आखिरी बार','Days away':'गैरहाज़िर दिन','Follow up':'संपर्क','Never came':'कभी नहीं आए','No one has been away that long.':'इतने दिन से कोई गैरहाज़िर नहीं है।',
+'Download report':'रिपोर्ट डाउनलोड','Send on WhatsApp':'WhatsApp पर भेजें','Visited':'आए','Collected':'वसूली','Late arrivals':'देर से आए','New students':'नए छात्र','Peak hours':'सबसे व्यस्त समय','No visits on this date.':'इस तारीख को कोई नहीं आया।','No entries on this date.':'इस तारीख की कोई प्रविष्टि नहीं।',
+'Add holiday':'छुट्टी जोड़ें','To (optional)':'तक (वैकल्पिक)','Reason':'कारण','Weekly day off':'साप्ताहिक छुट्टी','None':'कोई नहीं','Sunday':'रविवार','Monday':'सोमवार','Tuesday':'मंगलवार','Wednesday':'बुधवार','Thursday':'गुरुवार','Friday':'शुक्रवार','Saturday':'शनिवार','No holidays added.':'कोई छुट्टी नहीं जोड़ी गई।',
+'Total seats':'कुल सीटें','Opening time':'खुलने का समय','Closing time':'बंद होने का समय','Referral discount (₹, 0 = none)':'रेफ़रल छूट (₹, 0 = कोई नहीं)','Allowed minutes late or early':'देर या जल्दी की छूट (मिनट)',
+'Post a notice':'सूचना डालें','Message':'संदेश','Post':'भेजें','No notices posted.':'कोई सूचना नहीं।','Every student sees it on their My page until you remove it.':'हटाने तक हर छात्र को यह उसके पेज पर दिखेगी।',
+'Free':'खाली','Booked':'बुक','Occupied':'भरी','Preferred slot':'पसंदीदा समय','Free seats':'खाली सीटें','Assign':'सीट दें','None yet':'अभी नहीं','No one is waiting.':'कोई प्रतीक्षा में नहीं है।','Add to waiting list':'प्रतीक्षा सूची में जोड़ें','Preferred from':'पसंदीदा समय से','Preferred to':'पसंदीदा समय तक','Note (optional)':'नोट (वैकल्पिक)',
+'Expiry date':'समाप्ति तारीख','Change date':'तारीख बदलें','Reminder':'रिमाइंडर','Active':'चालू','Expired':'समाप्त','Expires today':'आज समाप्त','Not paid yet':'भुगतान बाकी','No fee set':'फ़ीस तय नहीं',
+'Referral note':'रेफ़रल नोट','New student':'नया छात्र','Brought by':'किसने लाया','Count':'संख्या','Choose…':'चुनें…','No referrals noted yet.':'अभी कोई रेफ़रल नहीं।',
+'Days (month / total)':'दिन (महीना / कुल)','Paid this month':'इस महीने दिया','Balance':'बाकी','Add payment':'भुगतान जोड़ें','Cash':'नकद','Card':'कार्ड','Paid':'चुकाया','Make regular':'नियमित करें','Expected':'अपेक्षित','Due':'बकाया',
+'No backup taken today.':'आज का बैकअप नहीं लिया गया।','Open Backup':'बैकअप खोलें','Ask the super admin to take one.':'सुपर एडमिन से बैकअप लेने को कहें।','Back up':'बैकअप लें','Download backup':'बैकअप डाउनलोड','Restore':'वापस लाएँ','Backup file':'बैकअप फ़ाइल','Or restore a backup':'या बैकअप से वापस लाएँ',
+'Entry marked':'प्रवेश दर्ज','Exit marked':'निकास दर्ज','Unknown seat':'अनजान सीट','Already scanned':'पहले ही स्कैन हुआ','Trial ended':'ट्रायल समाप्त','No booking now':'अभी कोई बुकिंग नहीं','Membership ended':'सदस्यता समाप्त','Camera blocked':'कैमरा बंद है','Could not save':'सहेज नहीं पाए',
+'Show QR':'QR दिखाएँ','Email':'ईमेल','My profile':'मेरी प्रोफ़ाइल','Save email':'ईमेल सेव करें','Create admin':'एडमिन बनाएँ','Booked by':'किसने बुक की','Super admin':'सुपर एडमिन','No admins yet. Create the first one above.':'अभी कोई एडमिन नहीं है। ऊपर पहला एडमिन बनाएँ।',
+'Every entry and exit with date, time and time spent. The CSV opens in Excel and Google Sheets. To print or save as PDF, use Export → PDF.':'हर प्रवेश और निकास, तारीख, समय और बिताए समय के साथ। CSV फ़ाइल Excel और Google Sheets में खुलती है।',
+'No entries for this filter.':'इस खोज में कोई प्रविष्टि नहीं।',
+"P = came, A = absent, H = library closed. Blank = before joining, a future day, or today before closing time. Use the button beside a name to get one student's sheet for parents.":'P = आए, A = नहीं आए, H = पुस्तकालय बंद। खाली = जुड़ने से पहले, आने वाला दिन, या आज बंद होने से पहले। अभिभावकों के लिए नाम के पास वाला बटन दबाएँ।',
+'Anyone still inside after closing time is marked out at closing time. Late means the first entry of the day is more than the allowed minutes after the slot starts. Early means the last exit is more than that before the slot ends.':'बंद होने के समय जो अंदर रह जाए, उसका निकास उसी समय दर्ज होता है। देर: दिन का पहला प्रवेश स्लॉट शुरू होने के तय मिनट बाद। जल्दी: आखिरी निकास स्लॉट खत्म होने से उतने मिनट पहले।',
+'Saves all students, photos, attendance, payments and settings to one file. Keep it somewhere other than this computer, and keep it private.':'सभी छात्र, फ़ोटो, हाज़िरी, भुगतान और सेटिंग्स एक फ़ाइल में सहेजता है। इसे इस कंप्यूटर से अलग और निजी रखें।',
+'Adds everything in a backup file to this device. Where the same record exists in both, the backup copy replaces it.':'बैकअप फ़ाइल का सारा डेटा इस डिवाइस में जोड़ता है। एक ही रिकॉर्ड दोनों में हो तो बैकअप वाला रहेगा।',
+"Open Students, Daily records and Fees & days to see every student's details.":'हर छात्र की जानकारी के लिए छात्र, दैनिक रिकॉर्ड और फ़ीस और दिन खोलें।',
+'Set a referral discount in Settings to take it off automatically.':'छूट अपने-आप घटाने के लिए सेटिंग्स में रेफ़रल छूट तय करें।',
+'No students yet. Add the first one above.':'अभी कोई छात्र नहीं। ऊपर पहला छात्र जोड़ें।','Add students first.':'पहले छात्र जोड़ें।','No reminders needed right now.':'अभी किसी रिमाइंडर की ज़रूरत नहीं।','No payments yet.':'अभी कोई भुगतान नहीं।','Loading records…':'रिकॉर्ड खुल रहे हैं…','Notice posted.':'सूचना भेज दी गई।','Saved.':'सहेजा गया।','Added to the waiting list.':'प्रतीक्षा सूची में जोड़ा गया।'};
+const HIP=[[/^(\d+) inside now$/,'$1 अभी अंदर'],[/^Study hours in (.+)$/,'पढ़ाई के घंटे · $1'],[/^Entry marked: (.+)$/,'प्रवेश दर्ज: $1'],[/^Exit marked: (.+)$/,'निकास दर्ज: $1'],
+[/^Late (.+)$/,'देर $1'],[/^Early (.+)$/,'जल्दी $1'],[/^Expires in (\d+) d$/,'$1 दिन में समाप्त'],[/^Trial · (\d+) d left$/,'ट्रायल · $1 दिन बाकी'],[/^₹(\d+) due$/,'₹$1 बकाया'],[/^Valid till (\d+ \w+ \d+)( · referred by .+)?$/,'$1 तक मान्य$2'],[/^Edit (.+)$/,'बदलें: $1'],[/^Reset password · (.+)$/,'पासवर्ड रीसेट · $1'],[/^(\d+) days$/,'$1 दिन'],
+[/^ID (\S+) · Seat (.+) · Time slot (.+?) · (.+)$/,(m,id,seat,sl,exp)=>'ID '+id+' · सीट '+seat+' · समय '+sl+' · '+exp.replace('Not paid yet','भुगतान बाकी').replace('No expiry','कोई समाप्ति नहीं').replace(/^Valid till (.+)$/,'$1 तक मान्य')],
+[/^Days this month: (\d+) · Fee due: ₹(\d+)$/,'इस महीने के दिन: $1 · बकाया फ़ीस: ₹$2'],[/^(\d+) day\(s\) · about (.+?) a day( · last month .+)?$/,'$1 दिन · रोज़ लगभग $2'],
+[/^(\d+) free · (\d+) booked · (\d+) occupied now · open slots shown between (\S+) and (\S+?)( · Set the total.*)?$/,'$1 खाली · $2 बुक · $3 अभी भरी · खुले समय $4 से $5 के बीच'],[/^Open: none$/,'खुला समय: नहीं'],[/^Open: (.+)$/,'खुला समय: $1'],
+[/^When a referred student makes their first payment, the student who brought them gets ₹(\d+) off next month.*$/,'रेफ़र किए गए छात्र के पहले भुगतान पर, लाने वाले को अगले महीने ₹$1 की छूट मिलती है। सूची से नाम चुनें।'],
+[/^(\d+) expiring in the next 7 days · (\d+) expired or unpaid.*$/,'$1 अगले 7 दिन में समाप्त · $2 समाप्त या बकाया। चुकाया महीना उसके आखिरी दिन तक मान्य है। नया भुगतान हाथ से बदली तारीख हटा देता है।'],
+[/^(\d+) students visited$/,'$1 छात्र आए'],[/^(\d+) visits · (\d+) students$/,'$1 विज़िट · $2 छात्र'],[/^(\d+) student\(s\)$/,'$1 छात्र'],[/^(\d+) payment\(s\): Cash (.+) · UPI (.+) · Card (.+)$/,'$1 भुगतान: नकद $2 · UPI $3 · कार्ड $4'],
+[/^(\d+) to remind · ₹(\d+) due for (.+?)( · month ends.*)?$/,'$1 को याद दिलाना है · $3 का ₹$2 बकाया'],[/^(.+): ₹(\d+) collected · ₹(\d+) due\..*$/,'$1: ₹$2 वसूल · ₹$3 बकाया। अनुमान मासिक फ़ीस पर आधारित है।'],
+[/^(\d+) students · (\d+) scans · last backup (.+?)( · only.*)?$/,'$1 छात्र · $2 स्कैन · पिछला बैकअप $3'],[/^(\d+) students · (\d+) scans · no backup yet on this device.*$/,'$1 छात्र · $2 स्कैन · इस डिवाइस पर अभी कोई बैकअप नहीं'],
+[/^(\d+) students \((\d+) on trial\) · (\d+) inside now · (\d+) visited today · ₹(\d+) collected this month · ₹(\d+) due this month · (\d+) admins$/,'$1 छात्र ($2 ट्रायल) · $3 अभी अंदर · $4 आज आए · इस महीने ₹$5 वसूल · ₹$6 बकाया · $7 एडमिन']];
+let lang='en';try{lang=localStorage.getItem('lw-lang')==='hi'?'hi':'en'}catch(e){}
+const toHi=v=>{const k=v.trim().replace(/\s+/g,' ');if(!k)return v;let out=Object.prototype.hasOwnProperty.call(HI,k)?HI[k]:null;
+  if(out===null){const p=HIP.find(([r])=>r.test(k));if(p)out=k.replace(p[0],p[1])}return out===null?v:v.replace(v.trim(),()=>out)};
+function translate(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  for(let n=root;n;n=w.nextNode()){
+    if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.id==='lang')continue;
+      if(lang==='hi'){const v=toHi(n.nodeValue);if(v!==n.nodeValue){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',n.nodeValue);n._en=n.nodeValue;n._hi=v;n.nodeValue=v}}
+      else if(n._en!==undefined&&n.nodeValue===n._hi)n.nodeValue=n._en}
+    else if(n.nodeType===1)for(const a of ['placeholder','data-l']){const cur=n.getAttribute(a);if(cur===null)continue;
+      n._a=n._a||{};if(lang==='hi'){const v=toHi(cur);if(v!==cur){n._a[a]=[cur,v];n.setAttribute(a,v)}}else if(n._a[a]&&cur===n._a[a][1])n.setAttribute(a,n._a[a][0])}}}
+const watcher=new MutationObserver(ms=>{if(lang!=='hi')return;ms.forEach(m=>{if(m.type==='characterData'){if(m.target.isConnected)translate(m.target)}else m.addedNodes.forEach(n=>{if(n.isConnected)translate(n)})})});
+watcher.observe(document.body,{subtree:true,childList:true,characterData:true});
+function setLang(l){lang=l;try{localStorage.setItem('lw-lang',l)}catch(e){}document.documentElement.lang=l;$('lang').textContent=l==='hi'?'English':'हिन्दी';translate(document.body)}
+
+(async()=>{
+  setLang(lang);shell();
+  try{
+    const u=await claude.use('user');isAdmin=(await u?.canEdit())??false;
+    db=await claude.use('db');
+  }catch(e){}
+  nav();
+  hosted=!!db;
+  if(!db){db=localDb();isAdmin=true;nav();document.querySelector('header p').textContent='Works without sign-in · records stay on this device'}
+  db.doc('settings/super').onSnapshot(s=>{adm=s.exists?s.data():null});
+  db.collection('admins').onSnapshot(s=>{admins=s.docs.map(d=>d.data());fill()});
+  db.collection('students').orderBy('joined').onSnapshot(s=>{students=s.docs.map(d=>d.data());ready=true;fill();autoExit()});
+  db.collection('logs').orderBy('t','desc').limit(CAP).onSnapshot(s=>{logs=s.docs.map(d=>({...d.data(),_id:d.id}));logsReady=true;fill();autoExit()});
+  db.doc('settings/rules').onSnapshot(s=>{if(s.exists)rules={...rules,...s.data()};rulesReady=true;fill();autoExit()});
+  db.collection('waiting').orderBy('joined').onSnapshot(s=>{waiting=s.docs.map(d=>d.data());fill()});
+  db.collection('notices').orderBy('joined').onSnapshot(s=>{notices=s.docs.map(d=>d.data());fill()});
+  db.collection('holidays').onSnapshot(s=>{holidays=s.docs.map(d=>d.data());fill()});
+  setInterval(()=>{autoExit();remind();if(tab==='me'&&me&&!document.activeElement.matches('input'))fill()},60000);
+})();
+</script>
+</body>
+</html>
